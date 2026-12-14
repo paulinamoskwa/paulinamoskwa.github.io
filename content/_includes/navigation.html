@@ -1,7 +1,7 @@
 {%- comment -%} One bar on every page (2026-12-14, her "modifichiamo la grafica per averla consistent su tutte le pagine"):
-  the bar of the About page, no name on the left, About and Posts on the right, underlined by a pen when pointed at.
-  Before, posts and the home had "Paulina" + Home, Posts, About, and the About pages also had Secret Lab, which led to "/":
-  the 3D lab is not online (private secret-lab repository), so it went. The old file: about-preview/work-page/light/navigation.before-onebar.html {%- endcomment -%}
+  the bar of the About page, no name on the left, About, Posts and Secret Lab on the right, underlined by a pen when pointed at.
+  Before, posts had "Paulina" + Home, Posts, About. Secret Lab leads to "/": the home is the 3D lab, which the GitHub workflow
+  copies in from the private secret-lab repository at every build (it is not in this repository). The old file: about-preview/work-page/light/navigation.before-onebar.html {%- endcomment -%}
 <nav class="nav nav--trio">
   <div class="nav-container">
     {%- comment -%} the name keeps its place, unseen, so that the bar is drawn exactly as it always was {%- endcomment -%}
@@ -11,14 +11,20 @@
     <ul>
       <li><a href="{{ '/about/' | prepend: site.baseurl }}">About</a></li>
       <li><a href="{{ '/posts/' | prepend: site.baseurl }}">Posts</a></li>
+      <li><a class="is-lab" href="{{ site.baseurl }}/">Secret Lab</a></li>
     </ul>
   </div>
 </nav>
 <style>
   /* (pointed at, a place of the bar is underlined by a pen, from left to right, and lifts a little) */
-  .nav--trio ul a { position: relative; display: inline-block; transition: color .2s ease, transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+  .nav--trio ul a { position: relative; display: inline-block; transition: color .2s ease, transform .25s cubic-bezier(.3, 1.6, .5, 1), text-shadow .25s ease; }
   .nav--trio ul a::after { content: ""; position: absolute; left: -2px; right: -2px; bottom: -5px; height: 6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3.500C12 1 22 5 33 3S52 1.500 59 3' fill='none' stroke='%23e5484d' stroke-width='1.800' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path .35s cubic-bezier(.5, 0, .3, 1); }
   .nav--trio ul a:hover { color: #222; transform: translateY(-2px); }
   .nav--trio ul a:hover::after { clip-path: inset(0 0 0 0); }
-  @media (prefers-reduced-motion: reduce) { .nav--trio ul a, .nav--trio ul a::after { transition: none; } }
+  /* (the lab's place goes dark, as the room is, and its name lights up green as the flashlight does) */
+  .nav--trio ul a.is-lab::before { content: ""; position: absolute; inset: -6px -11px; border-radius: 999px; background: #070b16; opacity: 0; transform: scale(.85); transition: opacity .25s ease, transform .3s cubic-bezier(.3, 1.6, .5, 1); z-index: -1; }
+  .nav--trio ul a.is-lab::after { display: none; }
+  .nav--trio ul a.is-lab:hover { color: #34d399; text-shadow: 0 0 10px rgba(52, 211, 153, .65); }
+  .nav--trio ul a.is-lab:hover::before { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .nav--trio ul a, .nav--trio ul a::after, .nav--trio ul a.is-lab::before { transition: none; } }
 </style>
