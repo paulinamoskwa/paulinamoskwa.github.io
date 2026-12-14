@@ -499,6 +499,8 @@
 
     window.addEventListener('keydown', function (e) {
       if (mode === 'loading' || mode === 'error') return;
+      // scrolled out of sight, or a browser shortcut: the key belongs to the page, not to the game
+      if (!visible || e.metaKey || e.ctrlKey || e.altKey) return;
       var k = KEYMAP[e.code];
       if (e.code === 'KeyR') {
         if (mode === 'playing') restartRace();
