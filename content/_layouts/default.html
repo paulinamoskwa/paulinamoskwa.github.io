@@ -2,7 +2,8 @@
 <html lang="en">
 
   {% include head.html %}
-  {% include math.html %}
+  {%- comment -%} a page with no formulas can say "math: false" and skip MathJax (2 MB) {%- endcomment -%}
+  {% unless page.math == false %}{% include math.html %}{% endunless %}
 
   <body>
 

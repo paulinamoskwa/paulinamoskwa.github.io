@@ -1,0 +1,9 @@
+{%- comment -%}
+  The gold seal of the award, as it was drawn for /about/five/trio/ on 2026-12-01: a scalloped disc of foil (its edge is
+  cut and its light moved by assets/js/about5/work.js; the rules are .aseal in five-work-style.html), with the words
+  round it. The About page pins it on a ribbon that says what was won; Experience shows it with what it was for.
+    include.id      a letter, so that two seals on one page do not share the paths their words run along
+    include.above   the words round its head ("COMPANY HACKATHON" if none are given)
+    include.below   the words round its foot
+{%- endcomment -%}
+<span class="aseal" role="img" aria-label="A gold seal: company hackathon 2026, winner"><i data-scallop="22"></i><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sealA{{ include.id }}" d="M 34 100 A 66 66 0 0 1 166 100"/><path id="sealB{{ include.id }}" d="M 21 100 A 79 79 0 0 0 179 100"/></defs><g fill="#5a3d08" font-family="'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle"><text font-size="11.5" letter-spacing="2.2"><textPath href="#sealA{{ include.id }}" startOffset="50%">{{ include.above | default: "COMPANY HACKATHON" }}</textPath></text><text font-size="10" letter-spacing="1.3"><textPath href="#sealB{{ include.id }}" startOffset="50%">{{ include.below }}</textPath></text><text x="100" y="128" font-size="12" letter-spacing="3.4">2026</text></g><text x="100" y="108" text-anchor="middle" font-family="'Bodoni Moda', 'Libre Baskerville', Georgia, serif" font-style="italic" font-weight="700" font-size="33" fill="#4a3305">Winner</text></svg></span>

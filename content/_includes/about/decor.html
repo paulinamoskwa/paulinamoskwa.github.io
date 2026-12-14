@@ -1,0 +1,12 @@
+{%- comment -%}
+  The backdrop of the videos, behind a scene: a pale sun, three ridges, bamboo at the edges and a few petals on
+  the wind. `petals` is how many (7 by default), `class` is for the scene to move the sun around.
+{%- endcomment -%}
+{%- assign petals = include.petals | default: 7 -%}
+<div class="ab-decor{% if include.class %} {{ include.class }}{% endif %}" aria-hidden="true">
+  <i class="ab-decor__sun"></i>
+  <i class="ab-decor__land"></i>
+  {%- for i in (1..petals) %}
+  <i class="ab-petal" style="--i:{{ i }}"><i></i></i>
+  {%- endfor %}
+</div>

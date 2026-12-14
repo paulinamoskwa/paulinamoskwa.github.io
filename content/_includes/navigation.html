@@ -1,12 +1,24 @@
-<nav class="nav">
+{%- comment -%} One bar on every page (2026-12-14, her "modifichiamo la grafica per averla consistent su tutte le pagine"):
+  the bar of the About page, no name on the left, About and Posts on the right, underlined by a pen when pointed at.
+  Before, posts and the home had "Paulina" + Home, Posts, About, and the About pages also had Secret Lab, which led to "/":
+  the 3D lab is not online (private secret-lab repository), so it went. The old file: about-preview/work-page/light/navigation.before-onebar.html {%- endcomment -%}
+<nav class="nav nav--trio">
   <div class="nav-container">
-    <a href="{{ site.baseurl }}/">
+    {%- comment -%} the name keeps its place, unseen, so that the bar is drawn exactly as it always was {%- endcomment -%}
+    <a href="{{ site.baseurl }}/" aria-hidden="true" tabindex="-1" style="visibility: hidden">
       <h2 class="nav-title">{{ site.title }}</h2>
     </a>
     <ul>
-      <li><a href="{{ site.baseurl }}/">Home</a></li>
+      <li><a href="{{ '/about/' | prepend: site.baseurl }}">About</a></li>
       <li><a href="{{ '/posts/' | prepend: site.baseurl }}">Posts</a></li>
-      <li><a href="{{ '/about' | prepend: site.baseurl }}">About</a></li>
     </ul>
   </div>
 </nav>
+<style>
+  /* (pointed at, a place of the bar is underlined by a pen, from left to right, and lifts a little) */
+  .nav--trio ul a { position: relative; display: inline-block; transition: color .2s ease, transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+  .nav--trio ul a::after { content: ""; position: absolute; left: -2px; right: -2px; bottom: -5px; height: 6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3.500C12 1 22 5 33 3S52 1.500 59 3' fill='none' stroke='%23e5484d' stroke-width='1.800' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path .35s cubic-bezier(.5, 0, .3, 1); }
+  .nav--trio ul a:hover { color: #222; transform: translateY(-2px); }
+  .nav--trio ul a:hover::after { clip-path: inset(0 0 0 0); }
+  @media (prefers-reduced-motion: reduce) { .nav--trio ul a, .nav--trio ul a::after { transition: none; } }
+</style>

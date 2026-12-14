@@ -1,0 +1,395 @@
+---
+layout: post
+nav: trio
+math: false
+title: "Paulina Moskwa"
+permalink: /about/
+sitemap: false
+description: "Paulina Moskwa, machine learning engineer at Scandit: real-time computer vision on mobile. Who I am, the day job in brief, and what I build after hours."
+---
+{%- comment -%}
+  /about/five/work/: the About page as a post of this blog (the look of /about/five/essay/, without the
+  reinforcement learning), kept brief: who wrote it (three paragraphs: what I do, how I work, what I keep coming back
+  to), the day job in four paragraphs with its numbers (the CV's, and the +30% of documents she gave), the award, the way to the work at length (/about/five/work/experience/, a page of its own: nothing of it is retold here), the
+  side projects, where to find me (and what is on YouTube), and the race against the agent as an appendix.
+  The pen has been over it: words underlined, notes in the margin, the sections numbered.
+    figure 1  the author, annotated by hand
+    the award a line of a certificate: a fine double rule across the column, and between two sprigs of laurel what
+              was won and where. Flat, one gold, not a link. (The gold seal, _includes/about/five-seal.html, is now
+              only in Experience, where the award is told.)
+    the entry to Experience: the small passport and the fan of phones that /about/five/trio/ draws in 3D for its
+              row of things (the booklet with its pages, seen a little from above; three phones). Pointing at the
+              entry lifts the cover and fans the phones out, as that page's own hover does. Each is a strip of
+              eight pictures, from at rest to pointed at, photographed in the trio page itself by
+              about-preview/work-page/door/lu_strips.mjs:
+              media/about/five/docs/duo/pass2.webp (frames of 430x648; the passport seen from nearly straight
+              above, PASS_VIEW in that script: pass.webp is the trio page's own view, tipped back, unused) and phones.webp (500x575); magick -crop,
+              -resize, +append, cwebp -q 86. The steps are taken by work.js, one at a time, forwards or back. (The rest of that folder, and docs/forge/, docs/desk/, docs/level/,
+              are earlier takes, unused)
+    figure 2  the side projects, one card each, three to a row; the hockey card is two wide and the attention card,
+              beside it, has a tall picture. Three of the pictures are drawn by work.js as the page is read:
+                Q-learning            the maze of Part I (read off the first frame of media/rl.gif) and its method,
+                                      learned again from nothing each time, in the reader's browser: a few
+                                      milliseconds, and then some of its episodes are shown. On paper, in ink;
+                                      ?maze=dark in the address shows it as it was first, on a dark screen. Without
+                                      scripts the card shows cards/qlearning.jpg, a still of the GIF
+                attention             the first figure of the post, the architecture of the transformer, drawn
+                                      small in the post's colours and lettering (Lato), with a sentence going through it:
+                                      the post's title, "Attention, please!", is encoded, and the decoder says it in Italian a word at a time.
+                                      It shows the order things happen in; nothing is computed. It is on cream
+                                      paper, and the words are dots that are seen going through the blocks, each
+                                      block doing its part on them, the chosen word going back round to the foot
+                                      (live() in work.js; weights, scores and bars set by hand). The first way of
+                                      moving it, the blocks lighting up in turn, is kept: ?tf=a on cream, ?tf=w on
+                                      white, ?tf=b on white, colours a step stronger, outlines in slate. ?attn=bank shows
+                                      what the card had before (the post's worked example: arcs from the word that
+                                      asks, weights that are the softmax of scores set by hand), ?attn=heads what
+                                      it had before that (the heads of a layer, weights set by hand)
+                the notes             a deck of nine real pages of github.com/paulinamoskwa/University-Notes,
+                                      the ones she chose: Applied Statistics, "Chapter 07 - Regression", p. 16, 18,
+                                      29; Real and Functional Analysis, "Theory - part 1", p. 37, 54, and "FULL Exam
+                                      Cheatsheet - part 1", p. 12; Machine Learning, "FULL Course Cheatsheet", p. 10;
+                                      Stochastic Dynamical Models, "part 1 - Discrete Time Markov Chains", p. 14, 15.
+                                      Shuffled (n2 on top, n1 last); seen a little from above; the one on top is taken off and goes under
+                                      the rest (five are seen at a time). media/about/five/notes/deck/n1..n9.webp
+                                      (pdftoppm -r 100, magick -resize 760x, cwebp -q 64: no contrast added); the other
+                                      files there (p, d, s, o) and notes/measure.webp are earlier choices, unused
+              The films were made for the cards with ffmpeg (libx264, no sound, -movflags +faststart; the still shown
+              before each plays is its first frame), all in media/about/five/. A film is never encoded straight into
+              this repository: Jekyll copies it to _site while it is still being written, and what it serves is then
+              the first half of a film, which no browser plays (that was Metal Slug standing still). Encode it
+              elsewhere and copy it in; and when a film is made again, raise "fv" below.
+                cards/mario.mp4       media/mario_ppo.gif, the whole screen: scale=512:480:flags=neighbor,
+                                      setpts=PTS*25/15 at 15 frames a second, which is the speed of the game: the
+                                      GIF has one frame per decision (ppo-mario/src/eval.py) and a decision is four
+                                      frames of the console (src/env.py, skip=4), sixty to the second; -crf 20
+                                      -tune animation. The GIF itself plays at 25
+                cards/mslug.mp4       media/ms3_hero.mp4, the whole screen, its first 240 frames, as it is, at 20
+                                      frames a second: that is the speed of the game already (mslug-bc/src/ms3/
+                                      clips.py keeps one emulator frame in three). select='lt(n\,240)',
+                                      setpts=N/20/TB, -preset slower -profile:v high -level 3.1 -refs 5 -bf 3 -g 60
+                                      -keyint_min 20 -crf 31
+                cards/ice-two.mp4     the Ice See You page itself (rinksense/docs/web/vivo_videogioco5_marcatori.html,
+                                      marker "Ring + tint", with "Rink on video" switched on: the lines of the rink
+                                      drawn back onto the broadcast by each frame's own camera map), Canadiens–Sabres,
+                                      two stretches joined by a dissolve of 8 frames (xfade): centre ice from 79.7 s
+                                      for 1.6 s, then the attack from 83.75 s for 4.6 s. Every frame: the video
+                                      stage alone, 640x360 on a
+                                      screen of density 2 (so that what is drawn on the picture is heavy enough to
+                                      be seen in a card), scaled to 960x540, each stretch taken at -crf 14 and the
+                                      joined film written at -crf 27. They are the quiet parts of that minute by
+                                      the live rows of live3/…/data.js: no ring changes team, and the few that
+                                      come or go do so at the edges of the picture. What is left out is not:
+                                      between 81.3 and 83.7 s players skate in before they are tinted and two of
+                                      different teams overlap (rings 48 px apart: near.py); after 88.35 s two
+                                      overlap behind the goal (10 px apart) and the tint of each runs into the
+                                      other's. The scripts are stable2.py, events.py, near.py and icefilm2.mjs,
+                                      in about-preview/work-page/
+                cards/ice-long.mp4    what the card shows now: the same page and game in one stretch, by
+                                      about-preview/work-page/icefilm2.mjs nhl_2026_canadiens_sabres 80.2 8.15
+                                      ice-long.mp4 960 (-crf 27), its poster the first frame. It starts at 80.2 s,
+                                      not 79.7: in the first half second a Sabre and a Canadien overlap at the
+                                      boards on the right, and their tint jumps from one to the other (flicker).
+                                      Since 2026-12-05 evening filmed with PATCH=<the output of about-preview/
+                                      work-page/ice_outl_fix.js nhl_2026_canadiens_sabres 80.2 88.35>: the
+                                      players' outlines without their jumps (51 taken from the nearest good frame,
+                                      65 cut to the player's box at the sides and top, never below the foot point,
+                                      which had taken the skates off in some frames; at 83 s a Canadien's tint had spread over the
+                                      TYLENOL lettering and the Sabre behind him; and, since 2026-12-06, the ring
+                                      of blue #72 that stood still for 7 frames at 82.8 s while he skated on, put
+                                      on a straight line from the frame before to the one after), the page and its
+                                      data untouched;
+                                      its poster is frame 60
+                plots/obb.mp4         what the notebooks card shows now (not the Pikachu in AR: the card before it
+                                      is Detect(ive) Pikachu): the video the YOLO11 OBB notebook runs the model on
+                                      (video_test.mp4 of the dataset paulinamoskwa/72-imgs-book-and-reference on
+                                      Hugging Face, 3.9 s), cut to 16:9 round the book, the box on the cover tracked
+                                      by about-preview/work-page/obb_track.py (SIFT + homography from corners marked
+                                      in one frame; the README's GIF, with the model's box smoothed by obb_smooth.py,
+                                      had the box off the book at its end; the video drops a frame at 0.9 s, put
+                                      back from its neighbours by optical flow, or the book and box jump there),
+                                      played at 20 a second forward then backward (11.5 s), scale=640:360, -crf 24;
+                                      the poster is its frame 60
+                plots/pikachu-ar.mp4  the GIF b8096423-7eb6-4d1d-9d95-4f86f8df0526 attached on GitHub (800x424):
+                                      crop=560:315:240:84 (the phone and what stands on it), hqdn3d=3:2:5:5,
+                                      scale=640:360, -crf 26
+                plots/hockey-pose.mp4 the GIF 4e5b7bb0-170b-43d6-9d61-e0824ffa724c attached on GitHub (624x388):
+                                      from its frame 45 on, crop=372:210:252:74 (its 3D panel alone), -crf 25
+              The notebooks card shows the first of the last two; ?plot=b in the address shows the second, until
+              one is chosen (work.js).
+              What the cards had before is still where it was, unused: media/about/gridworld.mp4, mario.mp4,
+              mslug.mp4, notebooks.mp4; five/ice/ice-card.mp4; five/cards/qlearning.mp4, ice-tint.mp4, ice-rink.mp4
+              (the tracker's picture and its 3D rink, side by side), ice-lines.mp4 (the attack, 1.15 s longer: with
+              the overlap behind the goal in it), ice-quiet.mp4 (the attack alone, without the centre ice before it).
+    the secret lab: under the cards, a strip that leads to the site's home page (the 3D room): a picture of the
+              room with the flashlight on, media/about/five/lab/lab-strip.webp, taken from the page itself by
+              about-preview/work-page/tf/lab.mjs (1600x700, START pressed, a few steps in; crop 1600x330+0+170,
+              1400 wide, quality 82); and lab-points.webp, the points of the room's lidar alone, on
+              nothing (the same view with the lidar on, L, left to scan for half a minute; made by
+              tf/lidar_points.py), which are added to the picture where the pointer goes. (lab-strip-lidar.webp,
+              the whole lidar view, was an earlier try, unused)
+    the author's note "in the pocket": under it a small phone, held sideways, playing Brawl Stars: a clip of the game's
+              own animation (Piper, the explosion, the logo; the GIF usagif.com/…/11-piper-brawl-stars-acegif.gif,
+              350x277, 29 frames), crop=350:196:0:0, fps=15, libx264 -crf 20, no sound: media/about/five/bs/
+              piper-phone.mp4 (300 KB against the GIF's 1.7 MB) and piper-phone-0.jpg, its first picture (piper-phone.jpg, one from the
+              middle, is unused). It plays once, as its note is written, and stays on its last picture (the logo); pointing at it plays it again.
+              Before that, four characters of Brawl Stars danced under it (Shelly, Colt, Piper, El Primo):
+              media/about/five/bs/<name>.webp, each a strip of frames 108x120 side by side (36 frames, every
+              second one of the model's dance from its 20th, played forwards and back; Piper: the 16 of her walk),
+              rendered from the .glb files she gave (Sketchfab models of the game's characters, in her Downloads)
+              by about-preview/work-page/bs/render.py (bpy-venv, Cycles on the CPU, on nothing; the colours mostly self-lit, as the game's are; El Primo's
+              picture deepened, --fix primo, --glow .45), then cut to what each character uses by bs/tight.py
+    where to find me, glimpses: pointing at the YouTube row slides in the pictures of the channel's two videos, and
+              pointing at the LinkedIn row my cover picture and photograph there (media/about/five/li/cover.jpg,
+              800x200, and photo.jpg, 200x200: the two pictures the public page linkedin.com/in/paulina-moskwa
+              serves, fetched once on 2026-12-03),
+              pointing at the GitHub row a strip of the animation of my GitHub profile
+              (github.com/paulinamoskwa/paulinamoskwa, images/gif_000.gif, 600x310, 20 frames a second):
+              media/about/five/gh/gh-peek.mp4, its frames from the 13th on (the first are black),
+              crop=600:158:0:62, scale=472:124, libx264 -crf 24 -preset slow, no sound, +faststart, encoded
+              outside the repository and copied in. It plays only while the row is pointed at (work.js)
+    where to find me: a sign for each place (drawn in the page: an envelope, the marks of LinkedIn, GitHub and
+              YouTube, a passport, a sheet), and under YouTube the pictures of the channel's two videos:
+              media/about/five/yt/q-learning.jpg and ppo.jpg, from i.ytimg.com/vi/<id>/maxresdefault.jpg
+              (Sazv5uEcynY, F7KwF6c9tIw), made 640x360
+  The look is _includes/about/five-work-style.html and what moves is assets/js/about5/work.js, both shared with
+  Experience. The one-page version it was split from is kept at /about/five/work-one/.
+  One of the versions to compare; see _includes/about/five-bar.html.
+{%- endcomment -%}
+{%- assign pt1 = site.posts | where_exp: "p", "p.url contains 'rl-pt1'" | first -%}
+{%- assign pt2 = site.posts | where_exp: "p", "p.url contains 'rl-pt2'" | first -%}
+{%- assign attn = site.posts | where_exp: "p", "p.url contains 'attn'" | first -%}
+{%- assign m = site.baseurl | append: '/media/about' -%}
+{%- assign cv = '/media/Paulina_Moskwa_CV.pdf' | relative_url -%}
+{%- assign exp = '/about/experience/' | relative_url -%}
+{%- comment -%} a film that is made again gets another number here, so that no browser keeps playing (or choking on) the one it had {%- endcomment -%}
+{%- assign fv = '?v=14' -%}
+
+{% include about/five-work-style.html %}
+{% include about/five-kit-style.html %}
+
+<script>document.documentElement.classList.add('es-js');</script>
+<h1 class="post-title">Paulina Moskwa</h1>
+
+{%- comment -%} 2026-12-12: who, where and on what, in the first screen (then her note "metterei @ Scandit e togliere Tampere"), as the profiles of senior ML engineers do (her "come hai detto tu, fai"); it was "Machine learning and computer vision, from research to production" {%- endcomment -%}
+<h2 class="post-title es-intro">
+<b>Machine learning engineer @ Scandit</b> <span class="es-intro__s">I work on real‑time text recognition for mobile: <br class="es-intro__br">OCR models, synthetic training data, and deployment on phones.</span>
+</h2>
+<style>.post h2.es-intro { max-width: 660px; text-wrap: balance; } .es-intro__s { display: block; text-wrap: balance; } .post p { -webkit-hyphens: manual; hyphens: manual; } @media (max-width: 620px) { .es-intro__br { display: none; } }</style>
+
+<ul class="es-chips">
+  <li><a class="chip chip--exp" href="{{ exp }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.8" width="14" height="18.4" rx="2.4"/><circle cx="12" cy="10.2" r="3.3"/><path d="M9.2 16.8h5.6"/></svg><span>Experience</span></a></li>
+  <li><a class="chip chip--cv" href="{{ cv }}" download title="Download the CV (pdf)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 2.8h6.6l5 5v11a2.4 2.4 0 0 1-2.4 2.4H7.2a2.4 2.4 0 0 1-2.4-2.4V5.200a2.4 2.4 0 0 1 2.4-2.4z"/><path d="M13.6 3v5h5"/><path d="M8.6 13h6.8M8.6 16.6h4.6"/></svg><span>CV</span><svg class="chip__dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="es-dl__a" d="M12 4v10.500M7.500 10.500l4.500 4.500 4.500-4.500"/><path d="M5 19.500h14"/></svg></a></li>
+  <li><a class="chip chip--in" href="https://www.linkedin.com/in/paulina-moskwa/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg><span>LinkedIn</span></a></li>
+  <li><a class="chip chip--gh" href="https://github.com/paulinamoskwa" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a></li>
+  <li><a class="chip chip--mail" href="mailto:pau.moskwa@gmail.com" title="pau.moskwa@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.6"/><path d="M3.6 7.6l8.4 6 8.4-6"/></svg><span>Email</span></a></li>
+</ul>
+
+<figure class="es-wide es-fig" id="fig-agent">
+  <div class="agent">
+    <div class="agent__ground"></div>
+    <div class="agent__me">
+      <canvas width="400" height="400" data-src="{{ m }}/avatar.jpg" role="img" aria-label="Paulina, as a small 3D figure in a grey hoodie and round glasses"></canvas>
+      <div class="agent__det" aria-hidden="true"><b>paulina 0.99</b></div>
+    </div>
+    <svg class="agent__ink" aria-hidden="true"></svg>
+    <p class="agent__note" style="right: calc(50% + 104px); top: 6%" data-to=".36,.2" data-bend="8">pre-trained in Milan,<br><i>on mathematics</i></p>
+    <p class="agent__note" style="right: calc(50% + 112px); top: 41%; width: 290px" data-to=".325,.355" data-bend="12">field of action: <i>computer vision,<br>machine learning</i></p>
+    <p class="agent__note" style="right: calc(50% + 131px); top: 74%" data-to=".2,.86" data-bend="-16">writes <i>Python, C++,<br>and prompts</i></p>
+    <p class="agent__note is-r" style="left: calc(50% + 117px); top: 9%" data-to=".7,.7" data-bend="26">fine-tuned at Scandit,<br>based in Tampere<br><i>(hence the <span data-anchor>hoodie</span>)</i></p>
+    <p class="agent__note is-r" style="left: calc(50% + 136px); top: 50%" data-to=".68,.9" data-foot=".2" data-bend="-22">in the pocket: <i>a phone<br>that runs her models<br>(and Brawl Stars)</i>{%- comment -%} the little phone that played the game stood here, under the note (media/about/five/bs/piper-phone.mp4): with the row of marks under the figure it was one thing too many (2026-12-09: "prova a togliere l'icona di brawl star, forse quello lo rende troppo"). The page as it was: about-preview/work-page/about-five-work.v14.html. Without it the note's arrow, which left from its side, ran along the arrow of the note above: it leaves from under the note now, data-foot ("sistema la freccia di brawl star, potresti farla dal basso") {%- endcomment -%}</p>
+  </div>
+  {%- comment -%}
+    What she works with, under the figure of herself, as one more of its notes: "in the toolbox:" and a row of marks
+    (2026-12-09: "riesci a fare qualcosa in stile [the row of icons of her GitHub profile]? ma mi sa che dovresti
+    aggiungere tipo claude code, blender, e tutto quello che ho usato ma non ho aggiunto finora"). Her own twelve
+    (Python, C++, PyTorch, Hugging Face, Git, GitHub, GitLab, Docker, Unity, Ubuntu, LaTeX, R: the pictures of her
+    profile, copied to media/about/tools/) and five more: Claude Code and Blender, which she named, and TensorFlow,
+    OpenCV and AWS, which the CV and the Experience page list. They stood by themselves between the introduction and
+    the first section at first, and looked it: "sembrano messe un po' a caso cosi". Here they belong to something,
+    and lie in the order of what they are for (languages, models, an agent, 3D, where it runs, where it is kept).
+    Not img elements: the theme opens every picture of a post large when it is clicked.
+  {%- endcomment -%}
+  {%- comment -%}
+    The toolbox as she chose it (2026-12-11), of thirty-three ways tried on /about/five/work/toolbox/: her note
+    "in the toolbox:" and one quiet line of small marks, each with its name written beside it ("allora tieni 6
+    mettendoli sotto l'avatar"). The names are text: they are read by someone who does not know the marks, found
+    by a search of the page, and read by a search engine. Twenty things, in the order of what they are for
+    (languages, synthetic data, models, where it runs, where it is kept, what she pairs with): the seventeen the
+    row had and three her CV and pages already named, SQL, NumPy and OpenAI ("aggiungerei qualche altra icona qua e
+    la', dipende cosa chiedono al giorno d'oggi"). Not added, until she says she uses them: ONNX, Core ML,
+    TensorFlow Lite, TensorRT, Cursor, GitHub Copilot.
+    The row of seventeen marks that stood here: about-preview/work-page/about-five-work.v17.html.
+    data-tools: where the pictures are, for assets/js/about5/kit.js (the other ways, shown only when the address
+    asks: ?kit=m). Not img elements: the theme opens every picture of a post large when it is clicked.
+  {%- endcomment -%}
+  <div class="agent__kit agent__kit--line" data-tools="{{ m }}/tools/">
+    <p class="agent__kit-say">in the toolbox:</p>
+    <p class="es-toolline" aria-label="What I work with">
+      <span><i aria-hidden="true" style="background-image: url('{{ m }}/tools/python.png')"></i>Python</span>
+      <span><i aria-hidden="true" style="background-image: url('{{ m }}/tools/cpp.png')"></i>C++</span>
+      <span><i aria-hidden="true" style="background-image: url('{{ m }}/tools/r.png')"></i>R</span>
+      <span><i aria-hidden="true" style="background-image: url('{{ m }}/tools/sql.svg')"></i>SQL</span>
+      <span><i aria-hidden="true" style="background-image: url('{{ m }}/tools/latex.png')"></i>LaTeX</span>
+      <span><i aria-hidden="true" style="background-image: url('{{ m }}/tools/blender.svg')"></i>Blender</span>
+      <span><i aria-hidden="true" style="background-image: url('{{ m }}/tools/unity.png')"></i>Unity</span>
+      <span><i aria-hidden="true" style="background-image: url('{{ m }}/tools/pytorch.png')"></i>PyTorch</span>
+      <span><i aria-hidden="true" style="background-image: url('{{ m }}/tools/tensorflow.svg')"></i>TensorFlow</span>
+      <span><i aria-hidden="true" style="background-image: url('{{ m }}/tools/numpy.svg')"></i>NumPy</span>
+      <span><i aria-hidden="true" style="background-image: url('{{ m }}/tools/opencv.svg')"></i>OpenCV</span>
+      <span><i aria-hidden="true" style="background-image: url('{{ m }}/tools/huggingface.png')"></i>Hugging Face</span>
+      <span class="is-wide"><i aria-hidden="true" style="background-image: url('{{ m }}/tools/docker.png')"></i>Docker</span>
+      <span><i aria-hidden="true" style="background-image: url('{{ m }}/tools/aws.svg')"></i>AWS</span>
+      <span><i aria-hidden="true" style="background-image: url('{{ m }}/tools/ubuntu.png')"></i>Ubuntu</span>
+      <span><i aria-hidden="true" style="background-image: url('{{ m }}/tools/git.png')"></i>Git</span>
+      <span><i aria-hidden="true" style="background-image: url('{{ m }}/tools/github.png')"></i>GitHub</span>
+      <span><i aria-hidden="true" style="background-image: url('{{ m }}/tools/gitlab.png')"></i>GitLab</span>
+      <span><i aria-hidden="true" style="background-image: url('{{ m }}/tools/claude.svg')"></i>Claude Code</span>
+      <span><i aria-hidden="true" style="background-image: url('{{ m }}/tools/openai.svg')"></i>OpenAI</span>
+    </p>
+  </div>
+</figure>
+
+<p style="-webkit-hyphens: manual; hyphens: manual">I am a machine learning engineer at <a href="https://www.scandit.com" target="_blank" rel="noopener">Scandit</a>, based in Tampere, Finland, and I hold a degree in mathematical engineering from Politecnico di Milano. Day to day, I build computer vision for mobile, in Python and C++, and I have mastered the art of OCR and everything around it.</p>
+
+<p class="has-mn" style="-webkit-hyphens: manual; hyphens: manual">Some engineers are in it for the elegance of the code. I am proudest of something that works, and keeps working, corner cases included. I like to move fast, and to push the state of the art. Outside the job, I like to explore the ideas I do not get to at work: reinforcement learning, hockey analytics, AI for social sciences, and technical writing. More on most of these below.<span class="mn mn--up" style="--y: 5.5rem">in a hurry? it is all<br><a href="{{ cv }}" download>in the CV</a><svg viewBox="0 0 50 34" aria-hidden="true"></svg></span></p>
+
+
+{%- comment -%} The latest, with their dates (2026-12-12, her "fai anche questo, vediamo come esce, ma sono poco convinta"). The
+  months: HierText as the day job says it ("as of the end of 2026"); the post, its date; the hackathon, the date of her
+  commit "Add AI narrator for label capture" (data-capture-sdk, 2026-06-01); the frame classifier, her last commits on
+  it (machine-learning-applications, projects/good_frame_classifier, 2026-02), since taken out ("non sono sicura di feb 2026"). Ice See You is left out until it is public. Each entry one line or two whole lines, never one and a half ("tieni una riga o due, ma no una e mezza"): one line each at 1440 but the first, which takes two ("insisterei sul primo punto (due righe) siccome è un ottimo risultato"), and on phones, where they take two, the two are balanced (tf/news.mjs measures them). {%- endcomment %}
+<div class="es-news">
+  <p class="es-news__k"><span class="mk" data-mark="under">lately</span></p>
+  <ul>
+    <li><time datetime="2026-12">Dec 2026</time><span><em class="es-news__tag es-news__tag--work">Scandit</em>The OCR I work on surpasses ML Kit, Apple Vision and Tesseract on HierText, a public benchmark by Google for dense, small and curved text.</span></li>
+    <li><time datetime="2026-08">Aug 2026</time><span><em class="es-news__tag">new post</em><a href="{{ pt2.url | prepend: site.baseurl }}">Everyone&rsquo;s a critic</a>, a PPO agent from scratch that beats Super Mario.</span></li>
+    <li><time datetime="2026-06">Jun 2026</time><span><em class="es-news__tag es-news__tag--work">Scandit</em>Won the company hackathon with an AI narrator for label scanning.</span></li>
+    <li><time datetime="2025-11">Nov 2025</time><span><em class="es-news__tag">new post</em><a href="{{ attn.url | prepend: site.baseurl }}">Attention, please!</a>, self&#8209;attention and transformers demystified.</span></li>
+  </ul>
+</div>
+
+<h1 id="job">The day job</h1>
+
+<p>I work at <a href="https://www.scandit.com" target="_blank" rel="noopener">Scandit</a>, where we build software that reads the world through a phone&rsquo;s camera: barcodes, the price labels on a shelf, and identity documents, in real time and on the device.</p>
+
+<p>My work spans <a href="https://www.scandit.com/products/smart-label-capture/" target="_blank" rel="noopener">Smart Label Capture</a> and <a href="https://www.scandit.com/products/id-scanning/" target="_blank" rel="noopener">ID Capture</a>, where I am a core contributor, and my main focus is <span class="mk" data-mark="under">text recognition (OCR)</span>. I have grown it with synthetic data at scale and with new training approaches, such as GRPO and averaging the weights of differently focused runs, then distillation and pruning, to keep it real-time on mobile. As of the end of 2026, my OCR <span class="mk" data-mark="hl">surpasses ML Kit, Apple Vision and Tesseract</span> on HierText, a public dataset by Google.</p>
+
+<p id="p-slc"><span style="letter-spacing:.006em">Smart Label Capture started as a prototype in 2022, before AI agents could write a line of it. I was one of the first engineers on it, and I have worked on every part, from the data to the device. Today it is one of the main products of the company. After its first release, I took it to <span class="mk" data-mark="hl">6&times; more labels per frame</span>, still in real time, and cut its compute by <span class="mk" data-mark="hl">40%</span> through iterative structured pruning at equal accuracy, so that it all stays on the phone, with no cloud and no extra latency. I raised its accuracy release after release, turning more than a hundred failure analyses into targeted retraining and synthetic OCR data. I then extended it beyond printed labels, to scales, price tags and seven-segment displays, all read on the device.</span></p>
+
+<p id="p-id"><span style="letter-spacing:.012em">For ID Capture I built the training loop that grew the number of supported documents by <span class="mk" data-mark="hl">about 30%</span>. I also led the redesign of how Australian mobile driving licenses are read: those shown in an app on a phone, not printed on a card. Each state and territory has a layout of its own, and we now cover them all with one geometric method that <span class="mk" data-mark="under">works on any phone</span>, whatever the model, where there used to be rules per state. A good part of the new training data comes from documents that I generate in Blender, <span class="mk" data-mark="under">nearly indistinguishable</span> from real documents, with no real person in them, and they are now part of the training.</span></p>
+
+<p>Beyond the roadmap, I have <span class="mk" data-mark="under">mentored two junior engineers</span>, and I use company hackathons to try the ideas that would never fit in a sprint. One of them did well, as it turns out.</p>
+
+<div class="award award--line">
+  <i class="award__rule"></i>
+  <svg class="award__laurel" viewBox="0 0 42 24" aria-hidden="true"><path d="M3 21Q20 19 38 4" fill="none" stroke="currentColor" stroke-width="1.100" stroke-linecap="round"/><g fill="currentColor"><ellipse rx="4.300" ry="1.800" transform="translate(7 17.5) rotate(-8)"/><ellipse rx="4.300" ry="1.800" transform="translate(13.5 14.5) rotate(-62)"/><ellipse rx="4.300" ry="1.800" transform="translate(15 19) rotate(22)"/><ellipse rx="4.300" ry="1.800" transform="translate(21 11.5) rotate(-66)"/><ellipse rx="4.300" ry="1.800" transform="translate(23.5 16.5) rotate(14)"/><ellipse rx="4.300" ry="1.800" transform="translate(28.5 8) rotate(-70)"/><ellipse rx="4.300" ry="1.800" transform="translate(31.5 13) rotate(6)"/><ellipse rx="4.300" ry="1.800" transform="translate(36 5) rotate(-40)"/></g></svg>
+  <p class="award__words"><b>Winner</b><span>Company hackathon 2026</span></p>
+  <svg class="award__laurel is-r" viewBox="0 0 42 24" aria-hidden="true"><path d="M3 21Q20 19 38 4" fill="none" stroke="currentColor" stroke-width="1.100" stroke-linecap="round"/><g fill="currentColor"><ellipse rx="4.300" ry="1.800" transform="translate(7 17.5) rotate(-8)"/><ellipse rx="4.300" ry="1.800" transform="translate(13.5 14.5) rotate(-62)"/><ellipse rx="4.300" ry="1.800" transform="translate(15 19) rotate(22)"/><ellipse rx="4.300" ry="1.800" transform="translate(21 11.5) rotate(-66)"/><ellipse rx="4.300" ry="1.800" transform="translate(23.5 16.5) rotate(14)"/><ellipse rx="4.300" ry="1.800" transform="translate(28.5 8) rotate(-70)"/><ellipse rx="4.300" ry="1.800" transform="translate(31.5 13) rotate(6)"/><ellipse rx="4.300" ry="1.800" transform="translate(36 5) rotate(-40)"/></g></svg>
+  <i class="award__rule"></i>
+</div>
+
+<p>The long version, one piece of work at a time and figure by figure, is a page of its own.</p>
+
+<div class="has-mn">
+  <a class="catalogue-item es-door" href="{{ exp }}">
+    <div class="es-door__m" aria-hidden="true">
+      <div class="duo">
+        <i class="duo__sh duo__sh--pass"></i><span class="duo__pass"><img src="{{ m }}/five/docs/duo/pass2.webp" alt="" loading="lazy"></span>
+        <i class="duo__sh duo__sh--phones"></i><span class="duo__phones"><img src="{{ m }}/five/docs/duo/phones5.webp" alt="" loading="lazy"></span>
+      </div>
+    </div>
+    <div class="catalogue-content">
+      <span class="catalogue-time">The work at length, 2022 – today</span>
+      <h3 class="catalogue-title">Detailed Experience</h3>
+      <div class="catalogue-line"></div>
+      <p>Four years at Scandit, job by job and piece by piece: with the definitions left in, and figures to play with.</p>
+      <span class="es-door__go">Read it <i>&rarr;</i></span>
+    </div>
+  </a>
+  <span class="mn" style="--y: 3.6rem">longer than my CV,<br>and more fun<svg viewBox="0 0 50 34" aria-hidden="true"></svg></span>
+</div>
+
+<h1 id="after">After hours</h1>
+
+<p>Some evenings, and the odd weekend, are for messing around and finding out. Lately that has meant reinforcement learning, which I had wanted to get into for years, tried out on the video games I like. It has also meant hockey, my favourite sport, and small experiments with whatever the state of the art has just produced. Some of it has even made it into my day job.</p>
+
+<figure class="es-wide es-fig" id="fig-after">
+  <ol class="cards">
+    <li>
+      <div class="card__top"><div class="card__m card__m--43 card__m--maze" data-maze><img src="{{ m }}/five/cards/qlearning.jpg" alt="" loading="lazy"></div></div>
+      <div class="card__b"><small>RL saga, part I</small><h3>Learning the hard way</h3><p>Tabular Q-learning from scratch in NumPy: an &epsilon;-greedy agent learns a random maze.</p><p class="go"><a href="{{ pt1.url | prepend: site.baseurl }}">Read</a><a href="https://github.com/paulinamoskwa/q-learning-gridworld" target="_blank" rel="noopener">Code</a></p></div>
+      <a class="card__watch" href="https://www.youtube.com/watch?v=Sazv5uEcynY" target="_blank" rel="noopener" style="background-image: url('{{ m }}/five/yt/q-learning.jpg'); background-size: 170%; background-position: 39% 66%"><b>Watch the video</b><span>From zero to Q-learning</span></a>
+    </li>
+    <li>
+      <div class="card__top"><div class="card__m card__m--43 card__m--crt"><video poster="{{ m }}/five/cards/mario.jpg{{ fv }}" muted loop playsinline preload="none"><source src="{{ m }}/five/cards/mario-av1.mp4{{ fv }}" type='video/mp4; codecs="av01.0.04M.08"'><source src="{{ m }}/five/cards/mario.mp4{{ fv }}" type="video/mp4"></video></div></div>
+      <div class="card__b"><small>RL saga, part II</small><h3>Everyone&rsquo;s a critic</h3><p>A PPO agent written from scratch in PyTorch beats level 1-1 of Super Mario from raw pixels.</p><p class="go"><a href="{{ pt2.url | prepend: site.baseurl }}">Read</a><a href="https://github.com/paulinamoskwa/ppo-super-mario" target="_blank" rel="noopener">Code</a><a href="#appendix">Race it</a></p></div>
+      <a class="card__watch" href="https://www.youtube.com/watch?v=F7KwF6c9tIw" target="_blank" rel="noopener" style="background-image: url('{{ m }}/five/yt/ppo.jpg'); background-size: 170%; background-position: 96% 66%"><b>Watch the video</b><span>From Q-learning to PPO</span></a>
+    </li>
+    <li>
+      <div class="card__m card__m--43 card__m--plus"><video src="{{ m }}/five/cards/mslug.mp4{{ fv }}" poster="{{ m }}/five/cards/mslug.jpg{{ fv }}" muted loop playsinline preload="none"></video></div>
+      <div class="card__b"><small>RL saga, part III</small><h3>Outgrowing the teacher</h3><p>Imitation learning and PPO on Metal Slug. Still training: the write-up comes when done.</p><p class="go"><em class="go__wip">in progress</em></p></div>
+    </li>
+    <li class="is-wide">
+      <div class="card__m"><video poster="{{ m }}/five/cards/ice-long3.jpg{{ fv }}" muted loop playsinline preload="none" aria-label="A broadcast of a hockey game with what the tracker draws on it: every player tinted in the colour of the team, a ring on the ice under the skates with the number on it, and the lines of the rink drawn back onto the ice, where the camera's calibration puts them"><source src="{{ m }}/five/cards/ice-long3-av1.mp4{{ fv }}" type='video/mp4; codecs="av01.0.04M.08"'><source src="{{ m }}/five/cards/ice-long3.mp4{{ fv }}" type="video/mp4"></video></div>
+      <div class="card__b"><small>Tracking and calibration</small><h3>Ice See You</h3><p>Live hockey tracking from a single TV broadcast: an RF-DETR detector, a tracker, team and jersey-number recognition, and a homography that follows the camera to place each player on the rink.</p><p class="go"><em class="go__wip">in progress</em></p></div>
+    </li>
+    <li class="is-tall">
+      <div class="card__m card__m--attn" data-attn><img src="{{ '/media/attention_img.jpg' | relative_url }}" alt="" loading="lazy" style="object-fit: contain"></div>
+      <div class="card__b"><small>Writing</small><h3>Attention, please!</h3><p>Self-attention and transformers demystified: queries, keys, values, encoder and decoder.</p><p class="go"><a href="{{ attn.url | prepend: site.baseurl }}">Read</a></p></div>
+    </li>
+    <li>
+      <div class="card__m"><video src="{{ m }}/pikachu.mp4" poster="{{ m }}/pikachu.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="card__b"><small>Synthetic data</small><h3>Detect(ive) Pikachu</h3><p>YOLOv8 trained on synthetic data only: a 3D scan cleaned in Blender, rendered in Unity.</p><p class="go"><a href="https://github.com/paulinamoskwa/detect-pikachu" target="_blank" rel="noopener">Code</a></p></div>
+    </li>
+    <li>
+      <div class="card__m"><video poster="{{ m }}/five/plots/obb.jpg{{ fv }}" data-alt="{{ m }}/five/plots/hockey-pose" muted loop playsinline preload="none"><source src="{{ m }}/five/plots/obb-av1.mp4{{ fv }}" type='video/mp4; codecs="av01.0.04M.08"'><source src="{{ m }}/five/plots/obb.mp4{{ fv }}" type="video/mp4"></video></div>
+      <div class="card__b"><small>Notebooks</small><h3>Purely for the plot(s)</h3><p>Vision notebooks: SAM 3, YOLO11 oriented boxes, AR with ArUco markers, 3D body pose.</p><p class="go"><a href="https://github.com/paulinamoskwa/notebooks" target="_blank" rel="noopener">Code</a></p></div>
+    </li>
+    <li>
+      <div class="card__m card__m--deck" data-deck role="img" aria-label="Pages of the notes, one over the other: printed lecture pages with notes written by hand beside them, and pages written out by hand"><img src="{{ m }}/five/notes/deck/n2.webp{{ fv }}" alt="" loading="lazy" style="--i: 0"><img src="{{ m }}/five/notes/deck/n3.webp{{ fv }}" alt="" loading="lazy" style="--i: 1"><img src="{{ m }}/five/notes/deck/n4.webp{{ fv }}" alt="" loading="lazy" style="--i: 2"><img src="{{ m }}/five/notes/deck/n5.webp{{ fv }}" alt="" loading="lazy" style="--i: 3"><img src="{{ m }}/five/notes/deck/n6.webp{{ fv }}" alt="" loading="lazy" style="--i: 4"><img src="{{ m }}/five/notes/deck/n7.webp{{ fv }}" alt="" loading="lazy" style="--i: 5"><img src="{{ m }}/five/notes/deck/n8.webp{{ fv }}" alt="" loading="lazy" style="--i: 6"><img src="{{ m }}/five/notes/deck/n9.webp{{ fv }}" alt="" loading="lazy" style="--i: 7"><img src="{{ m }}/five/notes/deck/n1.webp{{ fv }}" alt="" loading="lazy" style="--i: 8"></div>
+      <div class="card__b"><small>Mathematics</small><h3>University notes</h3><p>All the notes of my M.Sc. in Mathematical Engineering at Politecnico di Milano.</p><p class="go"><a href="https://github.com/paulinamoskwa/University-Notes" target="_blank" rel="noopener">Open</a></p></div>
+    </li>
+    <li class="is-strip">
+      <a class="lab-strip" href="{{ '/' | relative_url }}" style="background-image: url('{{ m }}/five/lab/lab-strip.webp?v=3')" aria-label="The secret lab: this site's home page, a 3D room to walk around">
+        <i class="lab-strip__lidar" aria-hidden="true" data-src="{{ m }}/five/lab/lab-points.webp?v=3"></i>
+        <i class="lab-strip__go" aria-hidden="true">&larr;</i>
+        <span><small>This site, in 3D</small><b>The secret lab</b><em>All of this as a room you can walk around, flashlight included.</em></span>
+      </a>
+    </li>
+  </ol>
+</figure>
+
+<h1 id="contact">Where to find me</h1>
+
+<ul class="es-next">
+  <li><a href="mailto:pau.moskwa@gmail.com"><i class="ico ico--mail" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.6"/><path d="M3.6 7.6l8.4 6 8.4-6"/></svg></i><b>Email</b><span>pau.moskwa@gmail.com</span></a></li>
+  <li><a href="https://www.linkedin.com/in/paulina-moskwa/" target="_blank" rel="noopener"><i class="ico ico--in" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></i><b>LinkedIn</b><span>in/paulina-moskwa</span><i class="es-peek es-peek--li" aria-hidden="true"><i class="li-cover" style="background-image: url('{{ m }}/five/li/cover.jpg')"></i><i class="li-face" style="background-image: url('{{ m }}/five/li/photo.jpg')"></i></i></a></li>
+  <li><a href="https://github.com/paulinamoskwa" target="_blank" rel="noopener"><i class="ico ico--gh" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></i><b>GitHub</b><span>paulinamoskwa</span><i class="es-peek" aria-hidden="true"><video src="{{ m }}/five/gh/gh-peek.mp4" poster="{{ m }}/five/gh/gh-peek.jpg" muted loop playsinline preload="none"></video></i></a></li>
+  <li>
+    <a href="https://www.youtube.com/@pawleenam" target="_blank" rel="noopener"><i class="ico ico--yt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></i><b>YouTube</b><span>@pawleenam</span><i class="es-peek" aria-hidden="true"><i style="background-image: url('{{ m }}/five/yt/q-learning.jpg')"></i><i style="background-image: url('{{ m }}/five/yt/ppo.jpg')"></i></i></a>
+  </li>
+  <li><a href="{{ exp }}"><i class="ico ico--exp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.8" width="14" height="18.4" rx="2.4"/><circle cx="12" cy="10.2" r="3.3"/><path d="M9.2 16.8h5.6"/></svg></i><b>Experience</b><span>the work, at length</span></a></li>
+  <li><a href="{{ cv }}" download><i class="ico ico--cv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 2.8h6.6l5 5v11a2.4 2.4 0 0 1-2.4 2.4H7.2a2.4 2.4 0 0 1-2.4-2.4V5.200a2.4 2.4 0 0 1 2.4-2.4z"/><path d="M13.6 3v5h5"/><path d="M8.6 13h6.8M8.6 16.6h4.6"/></svg></i><b>The CV</b><span class="es-dl">download pdf<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="es-dl__a" d="M12 4v10.500M7.500 10.500l4.500 4.500 4.500-4.500"/><path d="M5 19.500h14"/></svg></span></a></li>
+</ul>
+
+<h1 id="appendix">Appendix</h1>
+
+<p><b>Can you beat it at Super Mario Bros?</b> The ghost is the agent of <a href="{{ pt2.url | prepend: site.baseurl }}">one of the posts</a>, playing live: all 1.7 million weights run on this page, so no two races are the same. Hold <b>B</b> to keep up.</p>
+
+<div class="has-mn">
+<div class="es-game" id="race">
+  <div class="race"
+       data-rom="{{ site.baseurl }}/assets/data/smb.nes"
+       data-policy="{{ site.baseurl }}/assets/data/policy.bin"
+       data-policy-meta="{{ site.baseurl }}/assets/data/policy.json"
+       data-scripts="{{ site.baseurl }}/assets/js/jsnes.js {{ site.baseurl }}/assets/js/mario-policy.js {{ site.baseurl }}/assets/js/mario-race.js"></div>
+</div>
+<span class="mn" style="--y: 1.2rem; left: calc(50% + 260px + 74px)">it reaches the flag<br>in about 18 seconds<svg viewBox="0 0 50 34" aria-hidden="true"></svg></span>
+</div>
+
+<p class="es-end">End of the page. The blog continues <a href="{{ '/posts/' | relative_url }}">here</a>.</p>
+
+{% include about/five-games.html %}
+{%- comment -%} 2026-12-12, her note "fai pulizia, tieni solo l'about e l'experience che abbiamo concordato": the bar of the versions is gone, and every other version is out of the site, kept in about-preview/archivio-pagine/_pages/ {%- endcomment -%}
+<script src="{{ '/assets/js/about5/work.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

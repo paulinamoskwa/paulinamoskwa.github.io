@@ -1,0 +1,154 @@
+{%- comment -%}
+  What /about/five/work/experience/ adds to _includes/about/five-work-style.html (2026-12-08): the head of a job,
+  and its two own figures (the documents to go through, the seabeds and their maps). What moves is
+  assets/js/about5/exp.js.
+{%- endcomment -%}
+<style>
+  /* the page's opening lines, in place of an abstract */
+  .post .ex-lede { margin: 1.6rem 0 2.2rem; color: var(--ink); font-size: 1.12em; line-height: 1.6; }
+  /* the index (2026-12-12, her pick "c"): numbered in the hand of the page, the date in the LaTeX type, the parts of a job indented */
+  .post .ex-idx { margin: 0 0 2.4rem; padding: 0; list-style: none; font: inherit; font-size: .97em; line-height: 1.55; }
+  .post .ex-idx li { position: relative; margin: 0; padding: .08rem 0 .08rem 1.75rem; }          /* (less room between number and text, "prova anche meno padding tra numero e testo", then a little back: "aggiungine un pochettino") */
+  .post .ex-idx a { color: var(--ink); border: 0; text-decoration: none; }
+  .post .ex-idx a:hover { color: var(--pen); }
+  .post .ex-idx time { margin-left: .6rem; color: var(--mute); font-size: .86em; white-space: nowrap; }
+  .post .ex-idx li.is-sub span { display: block; padding-left: 1.5rem; }
+  .post .ex-idx li.is-sub a { color: var(--text); }
+  .post .ex-idx--c b { position: absolute; left: 0; top: -.08em;          /* (its middle on the middle of the title: "tieni il numero centrato nella linea, non sotto") */
+    font: 700 1.55rem/1.2 var(--hand); color: var(--red); }          /* (a little larger: "magari i numeri in rosso un po' più grandini?") */
+  /* the years as LaTeX sets $2023$ (her note: "i numeri scrivili in $numero$ così sono più belli ... quelli scritti in
+     font normale, tipo 2023 - today"; the hand numbers on the left stay): KaTeX_Main, the Computer Modern of KaTeX
+     0.16.9 (MIT), kept in assets/fonts so that the page does not load MathJax for a few digits */
+  @font-face { font-family: "KaTeX_Main"; src: url("{{ '/assets/fonts/KaTeX_Main-Regular.woff2' | relative_url }}") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+  .post .ex-idx .tex { font-family: "KaTeX_Main", "Latin Modern Roman", "CMU Serif", serif; font-size: 1.06em; }
+
+  /* figure 1: the documents, a row to go through */
+  .pf { position: relative; }
+  .pf__top { display: flex; align-items: center; justify-content: flex-end; margin: 0 0 .2rem; }
+  .pf__labels { display: inline-flex; align-items: center; gap: .55rem; padding: .36rem .8rem .36rem .5rem; border: 1px solid #d5d2ca; border-radius: 999px; background: #fff; color: var(--text); font: 500 .78rem/1.2 var(--sans); cursor: pointer; transition: border-color .15s, color .15s; }
+  .pf__labels:hover { border-color: var(--mute); color: var(--ink); }
+  .pf__labels i { position: relative; width: 26px; height: 15px; border-radius: 999px; background: #d9d6cf; transition: background .2s; }
+  .pf__labels i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 11px; height: 11px; border-radius: 50%; background: #fff; transition: transform .2s; }
+  .pf__labels[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+  .pf__labels[aria-pressed="true"] i { background: var(--red); }
+  .pf__labels[aria-pressed="true"] i::after { transform: translateX(11px); }
+  .es-fig:not(.is-live) .pf__top, .es-fig:not(.is-live) .pf__go, .es-fig:not(.is-live) .pf__dots { display: none; }
+  .pf__wrap { position: relative; }
+  .pf__stage { position: relative; height: clamp(380px, 56vw, 560px); overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }          /* (its sides faded what reached them, before: a document is seen or it is not) */
+  .pf__stage.is-drag { cursor: grabbing; }
+  .pf__card { position: absolute; left: 50%; top: 50%; height: 88%; aspect-ratio: 100 / 136; transform: translate(-50%, -50%); will-change: transform; }
+  .pf__card:not(.is-mid) { cursor: pointer; }
+  .pf__stage.is-drag .pf__card { cursor: grabbing; }
+  .pf__card i { position: absolute; inset: 0; background: center / contain no-repeat; filter: drop-shadow(0 16px 13px rgba(30, 30, 50, .3)) drop-shadow(0 2px 3px rgba(30, 30, 50, .26)); }
+  .pf__card svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .pf__card rect { fill: rgba(216, 69, 59, .07); stroke: var(--red); stroke-width: 1.4; vector-effect: non-scaling-stroke; cursor: crosshair; transition: fill .15s; }
+  .pf__card rect:hover { fill: rgba(216, 69, 59, .26); }
+  .is-labels .pf__card.is-mid svg { opacity: 1; }
+  .is-labels .pf__card.is-mid rect { pointer-events: auto; }
+  .es-fig:not(.is-live) .pf__card { position: relative; left: auto; top: auto; margin: 0 auto; transform: none; height: 100%; }
+  .pf__go { position: absolute; top: 50%; z-index: 30; width: 42px; height: 42px; margin-top: -21px; padding: 0 0 3px; border: 1px solid #d5d2ca; border-radius: 50%; background: rgba(255, 255, 255, .94); color: var(--ink); font: 400 1.5rem/1 var(--sans); cursor: pointer; box-shadow: 0 2px 10px rgba(30, 30, 50, .1); transition: border-color .15s, transform .15s; }
+  .pf__go:hover { border-color: var(--ink); transform: scale(1.06); }
+  .pf__go[data-dir="-1"] { left: 4%; } .pf__go[data-dir="1"] { right: 4%; }
+  .pf__foot { display: flex; flex-direction: column; align-items: center; gap: .7rem; margin-top: .3rem; }
+  .pf__dots { display: flex; gap: 4px; }
+  .pf__dots button { width: 22px; height: 18px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .pf__dots button::before { content: ""; display: block; width: 100%; height: 3px; border-radius: 2px; background: #d9d6cf; transition: background .2s; }
+  .pf__dots button:hover::before { background: var(--mute); }
+  .pf__dots button[aria-current="true"]::before { background: var(--ink); }
+  .post .pf__say { min-height: 1.7rem; margin: 0; text-align: center; font: 700 1.35rem/1.25 var(--hand); color: var(--pen); }
+  .is-labels .pf__say { font: 400 .86rem/1.9 var(--sans); color: var(--text); }
+  .is-labels .pf__say b { color: var(--ink); font-weight: 600; }
+  .post .pf__say.is-field b { margin-right: .7rem; color: var(--red); font: 600 .72rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+  .post .pf__say.is-field span { color: var(--ink); font: 500 .84rem/1.9 var(--mono); word-break: break-all; }
+  @media (max-width: 620px) { .pf__go { display: none; } .pf__stage { height: 440px; } }
+
+  /* figure 5: four seabeds, and where a network looks; the maps only when the switch is on (2026-12-12), in the style
+     of the thesis: jet over the photo, a picture of its own that fades in over it */
+  .sb .pf__top { gap: .9rem; margin-bottom: 1rem; }          /* (2026-12-12: "un po' di padding tra il pulsante e le immagini") */
+  .sb__legend { display: inline-flex; align-items: center; gap: .5rem; color: var(--mute); font: 500 .74rem/1 var(--sans); transition: opacity .4s; }
+  .sb:not(.is-heat) .sb__legend { opacity: 0; }
+  .sb__legend i { width: 86px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #00007f, #0040ff 18%, #00c8ff 36%, #7fff7f 52%, #ffd400 68%, #ff4800 84%, #8f0000); }
+  .post .sb__row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 16px; margin: 0; padding: 0; list-style: none; }
+  .post .sb__row li { margin: 0; padding: 0; }
+  .sb__pic { position: relative; overflow: hidden; border-radius: 8px; aspect-ratio: 16 / 9; background: #dfe6e6; box-shadow: 0 0 0 1px #e3e0da; cursor: pointer; }
+  .post .sb__pic img { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-fit: cover; border-radius: 0; pointer-events: none; transition: opacity .6s ease; }
+  .post .sb__pic img.sb__heat { opacity: 0; }
+  .post .sb.is-heat .sb__pic img.sb__heat { opacity: 1; }
+  .post .sb__row p { display: flex; align-items: baseline; gap: .7rem; margin: .5rem 0 0; text-align: left; font: 400 .84rem/1.35 var(--sans); color: var(--text); hyphens: manual; -webkit-hyphens: manual; }
+  .sb__row p b { flex: none; font: 700 .7rem/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+  .sb__row p span { transition: opacity .5s; }
+  .sb:not(.is-heat) .sb__row p span { opacity: 0; }
+  @media (max-width: 620px) { .post .sb__row { grid-template-columns: 1fr; gap: 14px; } .sb__legend { display: none; } }
+
+  /* Education and Tools: rows, a small head on the left (2026-12-12) */
+  .post .ex-rows { margin: 1.1rem 0 1.4rem; padding: 0; list-style: none; border-top: 1px solid #e4e1da; }
+  .post .ex-rows li { display: grid; grid-template-columns: 10.5rem 1fr; gap: 1.2rem; margin: 0; padding: .62rem 0 .66rem; border-bottom: 1px solid #e4e1da; text-align: left; line-height: 1.5; }
+  .post .ex-rows li > b { padding-top: .32rem; font: 700 .7rem/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+  .post .ex-rows li > span { color: var(--text); }
+  .post .ex-rows small { display: block; margin-top: .1rem; font-size: .88em; color: var(--mute); }
+  .post .ex-rows small a { color: inherit; }
+  @media (max-width: 620px) { .post .ex-rows li { grid-template-columns: 1fr; gap: .2rem; } .post .ex-rows li > b { padding-top: .1rem; } }
+  /* Education and Tools, three layouts (2026-12-12, "sistemalo graficamente"), one shown: ?ex=a|b|c|old, b by default */
+  .ex-v { display: none; }
+  html:not([data-ex]) .ex-v--b, [data-ex="a"] .ex-v--a, [data-ex="b"] .ex-v--b, [data-ex="c"] .ex-v--c, [data-ex="old"] .ex-v--old { display: block; }
+  .post .ex-v dl, .post .ex-v dd, .post .ex-v dt { margin: 0; padding: 0; }
+  .post .ex-v i { font-style: italic; }
+
+  /* b: the heads in the left margin, as the red numbers are; the words on the column of the text, no rules */
+  .post .exm { margin: 1.2rem 0 1.5rem; text-align: left; }
+  .post .exm > div { position: relative; margin: 0 0 .95rem; }
+  .post .exm dt { color: var(--mute); font: italic 400 .95rem/1.7 Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif; letter-spacing: .3px; }
+  .post .exm dd { color: var(--text); line-height: 1.7; text-wrap: pretty; }          /* ("benchmarking" stood alone on a line) */
+  .post .exm__t { display: block; color: var(--ink); }
+  .post .exm__s { display: block; color: var(--mute); font-size: .9em; text-wrap: balance; }
+  .post .exm__s a { color: inherit; }
+  .post .exm--tools > div { margin-bottom: .15rem; }          /* (2026-12-12: "meno padding tra le righe dei tools", was .55rem) */
+  .post .exm--tools dd { line-height: 1.6; }
+  .post .exm--tools dt { line-height: 1.75 !important; }
+  @media (min-width: 621px) {
+    .post .exm > div { display: grid; grid-template-columns: 9.2rem 1fr; gap: 1.2rem; }
+    .post .exm dt { line-height: 1.85; }
+  }
+  @media (min-width: 1250px) {
+    .post .exm > div { display: block; }
+    .post .exm dt { position: absolute; right: calc(100% + 1.6rem); top: 0; width: 12rem; text-align: right; line-height: 1.85; }
+  }
+
+  /* a: every tool a pill, as by the name of a job; the head in the type of the line under that name */
+  .post .exa-edu { margin: 1.2rem 0 1.5rem; text-align: left; }
+  .post .exa-edu p { margin: 0 0 .8rem; line-height: 1.65; text-align: left; hyphens: manual; -webkit-hyphens: manual; }          /* (justified, its spaces opened wide on a phone) */
+  .post .exa-edu b { display: block; color: var(--ink); font-weight: 400; }
+  .post .exa-edu span { display: block; color: #aaa; font: 400 .95rem/1.7 Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif; letter-spacing: .3px; text-wrap: balance; }
+  .post .exa-edu span a { color: inherit; }
+  .post .exa { margin: 1.2rem 0 1.5rem; text-align: left; }
+  .post .exa > div { margin: 0 0 .4rem; }          /* (was .7rem: "meno padding tra le righe") */
+  .post .exa dt { margin-bottom: .25rem; color: #aaa; font: 400 .95rem/1.5 Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif; letter-spacing: .3px; }
+  .post .exa dd { margin-bottom: -.34rem; text-wrap: balance; }          /* (pills as words in a line, so the lines are balanced: "Latency benchmarking" stood alone) */
+  .post .exa dd i { display: inline-block; margin: 0 .3rem .34rem 0; padding: .1rem .56rem; border: 1px solid #dcd9d2; border-radius: 999px; background: #fff; color: var(--text); font: 500 .78rem/1.6 var(--sans); font-style: normal; letter-spacing: .01em; white-space: nowrap; }
+  @media (min-width: 621px) {
+    .post .exa > div { display: grid; grid-template-columns: 9.2rem 1fr; gap: 1.2rem; align-items: baseline; }
+    .post .exa dt { margin: 0; }
+  }
+
+  /* c: two columns, as a sheet: a hairline over each group, its name in small capitals */
+  .post .exc { margin: 1.2rem 0 1.5rem; text-align: left; }
+  .post .exc section { break-inside: avoid; margin: 0 0 .8rem; padding-top: .45rem; border-top: 1px solid #e4e1da; }
+  .post .exc h4 { margin: 0 0 .2rem; color: var(--ink); font: 400 .95rem/1.4 Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif; font-variant: small-caps; letter-spacing: .06em; text-transform: lowercase; }
+  .post .exc p { margin: 0; color: var(--text); font-size: .95em; line-height: 1.6; text-align: left; hyphens: manual; -webkit-hyphens: manual; text-wrap: pretty; }          /* (balance made "On mobile" three short lines) */
+  .post .exc p b { color: var(--ink); font-weight: 400; }
+  .post .exc small { display: block; margin-top: .15rem; color: var(--mute); font-size: .92em; text-wrap: balance; }
+  .post .exc small a { color: inherit; }
+  @media (min-width: 621px) {
+    .post .exc--tools { columns: 2; column-gap: 2.4rem; }
+    .post .exc--edu { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.4rem; }
+  }
+
+  /* the line under the degrees, where the margin note was (2026-12-12: "non come nota") */
+  .post .ex-note { margin: -.5rem 0 1.5rem; color: var(--mute); font-size: .9em; line-height: 1.6; text-align: left; -webkit-hyphens: manual; hyphens: manual; text-wrap: pretty; }
+  .post .ex-note a { color: inherit; }
+
+  /* the degrees open their own line in black, the years after them in grey (2026-12-12), as the index sets its years */
+  .post .exm > div.is-deg { display: block; }
+  .post .ex-y { margin-left: .6rem; color: var(--mute); font-family: "KaTeX_Main", "Latin Modern Roman", "CMU Serif", serif; font-size: .98em; font-weight: 400; white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .post .sb__pic img, .pf__card svg { transition: none; } }
+</style>

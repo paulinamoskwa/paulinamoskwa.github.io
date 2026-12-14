@@ -1,0 +1,25 @@
+{%- comment -%}
+  Clawd, dressed for the occasion. The pieces are in sprites.html.
+
+    hat      band | chef | captain | headset | beanie | straw   (none by default)
+    face     normal | think | sleep | happy | ouch | shock | sad | shades   (normal by default)
+    glasses  true for reading glasses
+    la, ra   how far each arm is turned, in degrees: 0 is straight out, positive is down
+    top      how much room there is above his feet, in his own units: 215 clears a bare head
+    class    more classes for the picture
+
+  A script changes his face by pointing the [data-face] piece at another one (AB.face in about.js).
+{%- endcomment -%}
+{%- assign top = include.top | default: 215 -%}
+<svg class="ab-mascot{% if include.class %} {{ include.class }}{% endif %}" viewBox="-160 -{{ top }} 320 {{ top | plus: 17 }}" aria-hidden="true" data-mascot>
+  <use href="#ab-c-shadow"/>
+  <g class="ab-mascot__all">
+    <use href="#ab-c-legs"/>
+    <g transform="translate(-106 -130) scale(-1 1)"><use class="ab-mascot__arm ab-mascot__arm--l" href="#ab-c-arm" style="--a:{{ include.la | default: 0 }}deg"/></g>
+    <g transform="translate(106 -130)"><use class="ab-mascot__arm ab-mascot__arm--r" href="#ab-c-arm" style="--a:{{ include.ra | default: 0 }}deg"/></g>
+    <use href="#ab-c-body"/>
+    <use class="ab-mascot__face" href="#ab-c-f-{{ include.face | default: 'normal' }}" data-face="{{ include.face | default: 'normal' }}"/>
+    {%- if include.glasses %}<use href="#ab-c-glasses"/>{% endif -%}
+    {%- if include.hat %}<use href="#ab-c-h-{{ include.hat }}"/>{% endif -%}
+  </g>
+</svg>

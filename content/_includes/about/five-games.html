@@ -1,0 +1,110 @@
+{%- comment -%}
+  /about/five/*: the two games of the About page (the race against the agent of Part II, the game of hockey), for
+  the pages that do not wear the blog's stylesheet. Their styles (the race's are _sass/tale/_race.scss, the rink's
+  are those of /about/short/), and a loader that sends for each game only when it is about to come into view.
+  The page writes the two elements itself:
+    <div class="race" data-rom=… data-policy=… data-policy-meta=… data-scripts="jsnes.js mario-policy.js mario-race.js"></div>
+    <div class="rk" data-src=".../hockey-game.js"></div>
+{%- endcomment -%}
+<style>
+  .race { max-width: 520px; margin: 0 auto; user-select: none; -webkit-user-select: none; font-family: var(--game-font, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif); font-size: 16px; }
+  .duel-screen { position: relative; }
+  .duel-screen canvas { display: block; width: 100%; height: auto; aspect-ratio: 256 / 240; background: #000; border: 1px solid var(--game-edge, #d8d8d8); border-radius: 3px; image-rendering: pixelated; image-rendering: crisp-edges; }
+  .duel-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: .74em; color: var(--game-mute, #999); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .duel-overlay { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; text-align: center; cursor: pointer; background: rgba(12, 16, 28, .52); color: #fff; border-radius: 3px; font-family: var(--game-font, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif); }
+  .duel-overlay.is-hidden { display: none; }
+  .duel-overlay.is-loading .duel-controls { display: none; }
+  .duel-overlay:not(.is-loading) .duel-status { display: none; }
+  .duel-status { font-size: .86em; opacity: .92; padding: 0 1em; }
+  .duel-controls { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+  .duel-buttons { display: flex; align-items: center; gap: 12px; }
+  .duel-keys { display: grid; grid-template-columns: auto auto; align-items: center; gap: 9px 14px; margin: 0; font-size: .84em; letter-spacing: .01em; }
+  .duel-keys dt { display: flex; justify-self: end; gap: 4px; }
+  .duel-keys dd { justify-self: start; margin: 0; color: rgba(255, 255, 255, .8); }
+  .duel-keys dd b { color: #fff; font-weight: 600; }
+  .duel-keys kbd { display: inline-block; min-width: 1.5em; padding: .16em .45em; font-family: inherit; font-size: .96em; font-weight: 600; line-height: 1.3; text-align: center; color: #fff; background: rgba(255, 255, 255, .13); border: 1px solid rgba(255, 255, 255, .45); border-bottom-width: 2px; border-radius: 4px; }
+  .duel-note { margin: -18px 0 0; font-size: .78em; color: rgba(255, 255, 255, .58); }
+  .duel-count { position: absolute; left: 0; right: 0; top: 42%; text-align: center; font-size: 4.4em; font-weight: 700; letter-spacing: .02em; line-height: 1; color: #fff; text-shadow: 0 0 18px rgba(0, 0, 0, .55), 0 2px 3px rgba(0, 0, 0, .7); pointer-events: none; opacity: 0; }
+  .duel-count.is-on { animation: duel-count .62s ease-out; }
+  @keyframes duel-count { 0% { opacity: 0; transform: scale(1.6); } 18% { opacity: 1; transform: scale(1); } 75% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.92); } }
+  .duel-btn { display: flex; align-items: center; justify-content: center; padding: 0; color: #fff; cursor: pointer; background: rgba(12, 16, 28, .5); border: 2px solid rgba(255, 255, 255, .85); border-radius: 50%; transition: background .12s ease, transform .12s ease; }
+  .duel-btn svg { fill: currentColor; }
+  .duel-btn:hover { background: rgba(12, 16, 28, .72); transform: scale(1.05); }
+  .duel-btn:active { transform: scale(.97); }
+  .duel-play { width: 64px; height: 64px; }
+  .duel-play svg { width: 32px; height: 32px; margin-left: 3px; }
+  .duel-stop { width: 40px; height: 40px; }
+  .duel-stop svg { width: 22px; height: 22px; }
+  .duel-pad { display: none; gap: 8px; margin-top: 10px; }
+  .duel-pad button { flex: 1; padding: 10px 0; font: 600 1em/1.15 inherit; color: #444; background: #f2f2f2; border: 1px solid #dcdcdc; border-radius: 6px; cursor: pointer; }
+  .duel-pad button small { display: block; font-size: .62em; font-weight: 400; color: #999; }
+  .duel-pad button:active { background: #e2e2e2; }
+  @media (hover: none) and (pointer: coarse) { .duel-pad { display: flex; } .duel-keys { display: none; } }
+
+  /* the game of hockey: what the TV camera sees on one side, the same game from above on the other; one canvas
+     under both, so each pane is only a frame (and the 3D shows through it) */
+  .rk { position: relative; margin: 0; outline: none; user-select: none; -webkit-user-select: none; font-family: var(--game-font, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif); font-size: 16px; }
+  .rk-views { position: relative; display: grid; gap: .9rem; }
+  .rk-gl { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+  .rk-view { position: relative; display: flex; flex-direction: column; margin: 0; }
+  .rk-pane { position: relative; flex: 1; border: 1px solid var(--rk-edge, #e6e3dc); }
+  .rk:not(.is-on) .rk-pane { background: #f4efe4; }
+  .rk-view--tv .rk-pane { flex: none; aspect-ratio: 16 / 9; }
+  .rk-view--top .rk-pane { aspect-ratio: 2 / 1; cursor: pointer; }
+  .rk-view figcaption { margin-top: .4rem; font: 600 .78rem/1.2 var(--game-font, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif); letter-spacing: .02em; color: var(--game-mute, #8a877f); text-align: left; }
+  @media (min-width: 1000px) {
+    .rk-views { grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); }
+    .rk-view--top .rk-pane { aspect-ratio: auto; }
+  }
+  .rk-bug { position: absolute; left: 10px; top: 10px; display: flex; font: 700 11px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #fff; border-radius: 3px; overflow: hidden; box-shadow: 0 1px 3px rgba(43, 36, 32, .25); transition: opacity .3s; }
+  .rk-bug > * { padding: 5px 7px; }
+  .rk-bug b:first-child { background: #e23b2e; }
+  .rk-bug b:last-of-type { background: #1f63d6; }
+  .rk-bug span { min-width: 1.6em; text-align: center; background: #2b2420; font-variant-numeric: tabular-nums; }
+  .rk-bug time { color: #2b2420; background: #fbf6ea; font-variant-numeric: tabular-nums; }
+  .rk:not(.is-game) .rk-bug { opacity: 0; }
+  .rk-power { position: absolute; left: 50%; bottom: 14px; width: 132px; height: 8px; margin-left: -66px; border-radius: 4px; background: rgba(43, 36, 32, .3); overflow: hidden; opacity: 0; transition: opacity .15s; }
+  .rk-power.is-on { opacity: 1; }
+  .rk-power i { display: block; width: 0; height: 100%; background: #d9a527; }
+  .rk-banner { position: absolute; left: 0; right: 0; top: 30%; font: 800 3rem/1 var(--game-font, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif); text-align: center; text-shadow: 0 0 6px #fff, 0 0 16px #fff; pointer-events: none; opacity: 0; }
+  .rk-banner.is-on { animation: duel-count 2.4s ease-out; }
+  .rk .duel-overlay { border-radius: 0; }
+  .rk .duel-btn[hidden], .rk-result[hidden] { display: none; }
+  .rk.is-over .duel-keys, .rk.is-over .duel-note { display: none; }
+  .rk-result { margin: 0; font: 800 1.8rem/1 var(--game-font, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif); color: #fff; text-align: center; }
+  .rk-switch { position: absolute; right: 8px; top: 8px; display: flex; border: 1px solid #d6d2c8; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, .9); }
+  .rk-switch button { padding: 3px 10px; font: 600 11px/1.3 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; color: #555; background: none; border: 0; cursor: pointer; }
+  .rk-switch button[aria-pressed="true"] { color: #fff; background: #2b2420; }
+  .rk-level { display: inline-flex; margin: 0 0 .7rem; border: 1px solid #d6d2c8; border-radius: 999px; overflow: hidden; background: #fff; }
+  .rk-level button { padding: 4px 13px; font: 600 12px/1.3 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; color: #555; background: none; border: 0; cursor: pointer; }
+  .rk-level button[aria-pressed="true"] { color: #fff; background: #2b2420; }
+  .rk-pad { display: none; align-items: center; gap: .8rem; margin-top: .9rem; }
+  .rk-stick { position: relative; flex: none; width: 104px; height: 104px; border: 1.5px solid #d6d2c8; border-radius: 50%; background: #f6f4ef; touch-action: none; }
+  .rk-stick i { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: #2b2420; }
+  .rk-pad button { flex: 1; height: 60px; font: 700 1.05rem/1 inherit; color: #1b1b1b; background: #fff; border: 1.5px solid #1b1b1b; border-radius: 999px; touch-action: none; }
+  .rk-pad button:active { color: #fff; background: #1b1b1b; }
+  @media (hover: none) and (pointer: coarse) { .rk-pad { display: flex; } .rk .duel-note { display: none; } }
+</style>
+<script>
+  (function () {
+    // each game is sent for only when it is about to come into view
+    function near(el, go) {
+      if (!('IntersectionObserver' in window)) return go();
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: '400px 0px' });
+      io.observe(el);
+    }
+    function boot() {
+      document.querySelectorAll('.race[data-scripts]').forEach(function (race) {
+        near(race, function () {
+          race.getAttribute('data-scripts').split(/\s+/).forEach(function (src) {
+            var s = document.createElement('script'); s.src = src; s.async = false; document.body.appendChild(s);
+          });
+        });
+      });
+      document.querySelectorAll('.rk[data-src]').forEach(function (el) {
+        near(el, function () { var s = document.createElement('script'); s.type = 'module'; s.src = el.getAttribute('data-src'); document.body.appendChild(s); });
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  })();
+</script>

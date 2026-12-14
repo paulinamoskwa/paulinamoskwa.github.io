@@ -1,0 +1,177 @@
+{%- comment -%}
+  The two figures of photographed things of /about/five/work/experience/ (2026-12-08): the labels Smart Label
+  Capture reads, lying by themselves as they are after use, and five phones lying close together on a table,
+  photographed together (2026-12-09; the styles of the versions before are kept as about-preview/work-page/
+  five-exp-real-style.v12.html, where a click moved the whole photograph, and .v10.html, five phones on stands).
+  Both figures are read only when their switch is on. The pictures are in
+  media/about/five/real/ (made by about-preview/work-page/real/); what is drawn over them is
+  assets/js/about5/exp-real.js. (five-exp-live-style.html, exp-figs.js and their sources in about-preview/work-page/
+  drew the same two figures in the page itself, before: no longer used.)
+{%- endcomment -%}
+<style>
+  @media (min-width: 1340px) { .post .es-wide--1240 { width: 1240px; margin-left: calc(50% - 620px); } }
+
+  /* ------------------------------------------------------------ the labels */
+  .sh { --code: #2f6fd0; --weight: #0c9478; --price: #7a55cf; --date: #e0392d; --name: #c27a0c; }
+  .sh__view { position: relative; user-select: none; -webkit-user-select: none; }
+  .es-fig:not(.is-live) .sh__view { aspect-ratio: var(--still, 1207 / 412); }          /* (the still picture's own shape: a figure may say another) */
+  .sh__still { position: absolute; inset: 0; background: center / contain no-repeat; }
+  .st { position: absolute; pointer-events: none; opacity: 0; transform: rotate(var(--rot, 0deg)); transition: opacity .35s ease; }          /* (each lies turned a little, its own way) */
+  .is-live .st { opacity: 1; }
+  .st__pic { position: absolute; inset: 0; background: center / 100% 100% no-repeat; }
+  .st svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .post .st__hit { position: absolute; margin: 0; padding: 0; border: 0; border-radius: 6px; background: none; pointer-events: auto; cursor: default; -webkit-tap-highlight-color: transparent; }
+  .post .st__hit:focus-visible { outline: 2px solid var(--pen); outline-offset: 4px; }
+  /* what is found (every line of text, every barcode: a fine outline), and of that what is kept: the fields, each in the colour of what it is */
+  .st .ln { fill: transparent; fill-opacity: .1; stroke: rgba(47, 111, 208, 0); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: stroke-width .15s ease, fill-opacity .15s ease; }          /* (read or not read: a box is there at once. Only being pointed at is shown with a little time) */
+  .st.is-read .ln { stroke: rgba(47, 111, 208, 0); }
+  .st.is-read.is-on .ln { stroke: rgba(47, 111, 208, .72); }
+  .st .f-code { --c: var(--code); } .st .f-weight { --c: var(--weight); } .st .f-price { --c: var(--price); } .st .f-date { --c: var(--date); } .st .f-name { --c: var(--name); }
+  .st.is-read .ln.is-field { stroke: var(--c); stroke-width: 1.5; fill: var(--c); fill-opacity: .1; pointer-events: auto; }
+  .st.is-read.is-on .ln.is-field { stroke-width: 2.1; fill-opacity: .17; }
+  .st .ln.is-field.is-hot { stroke-width: 3; fill-opacity: .32; }
+  /* what is read from the one pointed at */
+  .sh__foot { display: flex; flex-direction: column; align-items: center; gap: .6rem; min-height: 6.6rem; margin-top: 1.1rem; }
+  /* nothing is read until the switch over the figure is on; the foot keeps its place meanwhile, as tall as its tallest
+     list (exp-real.js), so that neither the switch nor a label chosen moves the page (her note of 2026-12-11) */
+  .es-fig:not(.is-live) .sh__foot, .sh.has-sw:not(.is-scan) .sh__foot { visibility: hidden; }
+  .post .sh__name { min-height: 1.1rem; margin: 0; font: 400 .84rem/1.3 var(--sans); color: var(--text); text-align: center; }
+  .sh__name b { margin-right: .7rem; color: var(--ink); font: 700 .68rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+  .post .sh__out { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .post .sh__out li { display: inline-flex; align-items: baseline; gap: .42rem; margin: 0; padding: .38rem .62rem .38rem .5rem; border: 1px solid #dcd9d2; border-radius: 8px; background: #fff; cursor: default; transition: border-color .15s, background-color .15s; }
+  .sh__out .f-code { --c: var(--code); } .sh__out .f-weight { --c: var(--weight); } .sh__out .f-price { --c: var(--price); } .sh__out .f-date { --c: var(--date); } .sh__out .f-name { --c: var(--name); }
+  .sh__out li > i { align-self: center; flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+  .sh__out small { color: var(--mute); font: 600 .62rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+  .sh__out b { color: var(--ink); font: 600 .76rem/1.2 var(--mono); white-space: nowrap; }
+  .post .sh__out li.is-hot, .post .sh__out li:focus-visible { border-color: var(--c); background: color-mix(in srgb, var(--c) 7%, #fff); outline: 0; }
+  .post .sh__hint { margin: 0; font: 700 1.25rem/1.2 var(--hand); color: var(--pen); text-align: center; }
+  .sh__hint .is-touch { display: none; }
+  @media (hover: none) { .sh__hint .is-mouse { display: none; } .sh__hint .is-touch { display: inline; } }
+  /* a narrow page: the labels stand one under the other, a long way: what is read from the one chosen stays at the foot of the screen, on one line that slides */
+  @media (max-width: 620px) {
+    /* (a cut-out's picture is wider than its label, for the shadow: on a narrow screen that margin must not widen the page) */
+    .sh { margin-inline: -1.5rem; padding-inline: 1.5rem; overflow-x: clip; }
+    .st.is-read .ln.is-field { stroke-width: 1.2; } .st.is-read.is-on .ln.is-field { stroke-width: 1.7; }
+    .sh__foot { position: sticky; bottom: 4.4rem; z-index: 70; gap: .45rem; min-height: 0; margin: .9rem -.6rem 0; padding: .55rem 0 .6rem; border: 1px solid var(--faint); border-radius: 12px; background: rgba(255, 255, 255, .95); box-shadow: 0 6px 20px rgba(30, 30, 50, .12); }
+    .sh__foot .sh__hint { display: none; }
+    .post .sh__out { flex-wrap: nowrap; justify-content: flex-start; max-width: 100%; padding: 0 .6rem; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .sh__out::-webkit-scrollbar { display: none; }
+    .post .sh__out li { flex: none; }
+  }
+
+  /* ------------------------------------------------------------ the licences */
+  /* five phones lying close together on a table: one photograph (another, of three and two, on a narrow page) */
+  .lx__row { position: relative; aspect-ratio: 3584 / 1536; user-select: none; -webkit-user-select: none; }
+  .lx { margin-inline: -2.5rem; padding-inline: 2.5rem; overflow-x: clip; }          /* (a cut-out is laid out larger than it is drawn: that must not widen the page) */
+  .lx__shot { position: absolute; inset: 0; background: center / 100% 100% no-repeat; }
+  /* the same photograph in parts, once they are all there: each phone's shadow on the table, and over them each phone (below).
+     The shadow of a phone that is in front is not on the table: it goes as its phone leaves, and is back as it lands */
+  .lx__row.is-cut .lx__shot { visibility: hidden; }
+  .lx__sh { position: absolute; z-index: 10; visibility: hidden; pointer-events: none; background: center / 100% 100% no-repeat; will-change: opacity; transition: opacity .35s ease .25s; }
+  .lx__sh.is-there { visibility: visible; }
+  .lx__sh.is-up { opacity: 0; transition: opacity .25s ease; }
+  .lx__marks, .lx__lift svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  /* a phone clicked comes to the front by itself and stands up straight: its cut-out, which lies over it from the start.
+     It is laid out at the size it has in front and drawn smaller where it lies (exp-real.js, place), and the browser is
+     told that it will move: it is painted once, and after that only its transform changes, and how dark its shadow is,
+     which is a painting of its own. Nothing is shown, hidden or painted again at a click */
+  .lx__lift { position: absolute; z-index: 20; visibility: hidden; pointer-events: none; transform-origin: 0 0; will-change: transform; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+  .lx__lift.is-there { visibility: visible; }
+  .lx__lift.is-back { z-index: 21; } .lx__lift.is-front { z-index: 22; }
+  .lx__lift.is-still { transition: none; }
+  .lx__pic, .lx__cast { position: absolute; inset: 0; background: center / 100% 100% no-repeat; }
+  /* the shadow of the one in front: its own outline, dark and soft, a little lower and to the right (the light is up and
+     to the left, as on the table) */
+  .lx__cast { opacity: 0; filter: brightness(0) blur(calc(9px * var(--k, 1))); transform: translate(calc(5px * var(--k, 1)), calc(10px * var(--k, 1))); will-change: opacity; transition: opacity .5s ease; }
+  .lx__lift.is-front .lx__cast { opacity: .26; }
+  .es-fig:not(.is-live) .lx__foot { display: none; }
+  .lx .ph { fill: transparent; stroke: none; pointer-events: auto; }
+  .lx g { cursor: zoom-in; } .lx__lift.is-front g { cursor: zoom-out; }
+  /* what the reader finds: a box on each field. Read or not read: all the boxes at once. On a cut-out the lines are
+     as fine where it lies as on the photograph, and grow with it as it comes forward, as if drawn on the phone */
+  .lx .fd { fill: rgba(47, 211, 192, .14); stroke: #12a594; stroke-width: 1.3px; stroke-linejoin: round; vector-effect: non-scaling-stroke; visibility: hidden; pointer-events: none; }
+  .lx__lift .fd { stroke-width: calc(1.3px * var(--k, 1)); }
+  .lx g.is-read .fd { visibility: visible; pointer-events: auto; }
+  .lx__marks g.is-under .fd { visibility: hidden; }          /* (a phone under its cut-out: its boxes are drawn on the cut-out) */
+  /* one field, pointed at: where it is on each of the five */
+  .lx[data-hl="title"] .is-read .fd-title, .lx[data-hl="name"] .is-read .fd-name, .lx[data-hl="no"] .is-read .fd-no, .lx[data-hl="cls"] .is-read .fd-cls, .lx[data-hl="iss"] .is-read .fd-iss, .lx[data-hl="exp"] .is-read .fd-exp, .lx[data-hl="addr"] .is-read .fd-addr, .lx[data-hl="photo"] .is-read .fd-photo { stroke: #e3342f; fill: rgba(227, 52, 47, .22); }
+  .lx__foot { display: flex; flex-direction: column; align-items: center; gap: .7rem; margin-top: .4rem; }
+  /* nothing is read until the switch over the figure is on: then the list of what is read is there too */
+  .lx:not(.is-scanned) .lx__out { visibility: hidden !important; }          /* (it keeps its place: putting the switch on does not move the page, her note of 2026-12-11) */
+  .post .lx__out { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .post .lx__out li { display: inline-flex; align-items: baseline; gap: .45rem; margin: 0; padding: .38rem .6rem; border: 1px solid #dcd9d2; border-radius: 8px; background: #fff; cursor: default; transition: border-color .15s, background-color .15s; }
+  .lx__out small { color: var(--mute); font: 600 .62rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+  .lx__out b { color: var(--ink); font: 600 .74rem/1.2 var(--mono); visibility: hidden; }
+  .lx__out li.is-on b { visibility: visible; }
+  .post .lx__out li.is-hot { border-color: #e3342f; background: rgba(227, 52, 47, .06); }
+  .post .lx__hint { margin: 0; font: 700 1.25rem/1.2 var(--hand); color: var(--pen); text-align: center; }
+  .lx__hint .is-touch { display: none; }
+  @media (hover: none) { .lx__hint .is-mouse { display: none; } .lx__hint .is-touch { display: inline; } }
+  @media (max-width: 620px) { .lx .fd { stroke-width: 1px; } .lx__lift .fd { stroke-width: calc(1px * var(--k, 1)); } .lx { margin-inline: -1.5rem; padding-inline: 1.5rem; } }
+  .lx__hint > span { display: block; } .lx:not(.is-scanned) .lx__hint .is-after { visibility: hidden; }          /* (two lines, the second there before the switch too, unseen: the page does not move) */
+  @media (prefers-reduced-motion: reduce) { .lx__lift, .lx__cast, .lx__sh, .lx__sh.is-up, .st, .st .ln { transition: none; } }
+  /* the frames of a scan and which one goes to the cloud (#fig-frames, exp-frames.js). Drawn again on 2026-12-11 after
+     her note "non mi piace l'animazione del good frame classifier, stona con il resto": no longer a played sequence
+     with bars, dots and a badge, but like figures 1 and 4, a still picture and the same "Scan(d) it" switch. The nine
+     frames of one label as a hand holds a phone over it (shaken, in a glare, then steady); scanned, each takes a thin
+     outline and a chip with its score, as a field does in figure 1, at once. Everything the scan shows is there
+     before, unseen (visibility), so the page does not move. Then, the same evening ("potresti fare una gif tipo per
+     il gfc, riesci a renderizzarla in blender", "potrebbe simulare cosa vede il telefono"): over the row, a loop of
+     what the phone camera sees, rendered in Blender (about-preview/work-page/real/gfc.py), and the nine frames of the
+     row are frames of that loop. Then ("vorrei la gif in png con sfondo trasparente", "non così mossa e turbolenta",
+     "un label più complicato"): an animated PNG on nothing, of the label of a cheese block, someone pointing the
+     phone at it calmly, with "not a good frame" and "good frame" under it */
+  /* 2026-12-12 ("aggiungi l'animazione di andare poi con il good frame nel cloud", "va fatto capire meglio la
+     selection del frame", then "vorrei molto più in HD" the words, "toglierei la riga di frames", "togliere anche il
+     Scan(d) it"): only the camera frames are pictures (rendered in Blender at 720 x 960, played on a canvas by
+     exp-frames.js); what is drawn over and under them is the page itself, so it is as sharp as its text: the corners
+     of the finder, the words in the page's hand, the score on a bar with 0.5 marked, five places for the good frames
+     in a row, and the cloud the fifth goes to. Without the script, or for those who ask for less motion, the figure
+     is its last moment: the fifth frame sent. Only transform, opacity and colours change */
+  .gf { --low: #b9b6ae; --good: #0c9478; --sent: #2f6fd0; --fc: var(--low); width: min(100%, 340px); margin: 0 auto; }
+  .gf.is-good { --fc: var(--good); } .gf.is-sent { --fc: var(--sent); }
+  .gf__stage { position: relative; }
+  .gf__cloud { display: block; width: 70px; height: auto; margin: 0 auto 2px; overflow: visible; }
+  .gf__cloud path { fill: var(--sent); fill-opacity: 0; stroke: var(--sent); stroke-width: 2.8; stroke-linejoin: round; transition: fill-opacity .25s; }
+  .gf.is-lit .gf__cloud path { fill-opacity: .16; }
+  .gf__view { position: relative; aspect-ratio: 3 / 4; }
+  .gf__film, .gf__cv { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .gf__cv { visibility: hidden; }
+  .gf.is-play .gf__cv { visibility: visible; } .gf.is-play .gf__film { visibility: hidden; }
+  .gf__c { position: absolute; width: 11%; aspect-ratio: 1; border: 0 solid var(--fc); transition: border-color .15s; }          /* (the corners of a finder, in the colour of the frame) */
+  .gf__c:nth-of-type(1) { left: 3%; top: 2.2%; border-width: 2.5px 0 0 2.5px; border-top-left-radius: 2px; }
+  .gf__c:nth-of-type(2) { right: 3%; top: 2.2%; border-width: 2.5px 2.5px 0 0; border-top-right-radius: 2px; }
+  .gf__c:nth-of-type(3) { left: 3%; bottom: 2.2%; border-width: 0 0 2.5px 2.5px; border-bottom-left-radius: 2px; }
+  .gf__c:nth-of-type(4) { right: 3%; bottom: 2.2%; border-width: 0 2.5px 2.5px 0; border-bottom-right-radius: 2px; }
+  .gf__card { position: absolute; left: 0; top: 0; width: 0; height: 0; border-radius: 5px; box-shadow: 0 0 0 2px var(--sent); background: #f1efea center / 100% 100% no-repeat; opacity: 0; pointer-events: none; }
+  .post .gf__word { position: relative; height: 1.7rem; margin: .5rem 0 .55rem; font: 700 1.38rem/1.2 var(--hand); text-align: center; }
+  .gf__word span { position: absolute; inset: 0; opacity: 0; transition: opacity .15s; }
+  .gf__word .w-bad { color: #8a877f; } .gf__word .w-good { color: var(--good); } .gf__word .w-sent { color: var(--sent); }
+  .gf.is-low .w-bad, .gf.is-good:not(.is-said) .w-good, .gf.is-sent:not(.is-said) .w-good, .gf.is-said .w-sent { opacity: 1; }
+  .gf__meter, .gf__run { display: grid; grid-template-columns: 4.6rem 1fr 2.9rem; align-items: center; column-gap: .7rem; }
+  .gf__run { margin-top: 1.05rem; }
+  .gf__k { font: 700 1.08rem/1 var(--hand); color: #8a877f; text-align: right; }
+  .gf__bar { position: relative; height: 7px; border-radius: 4px; background: #e9e6df; }
+  .gf__bar i { position: absolute; inset: 0; border-radius: 4px; background: var(--low); transform-origin: 0 50%; transform: scaleX(var(--s, .87)); transition: background-color .15s; }
+  .gf.is-pass .gf__bar i { background: var(--good); }
+  .gf__bar b { position: absolute; left: 50%; top: -6px; bottom: -6px; width: 1.5px; margin-left: -.75px; background: var(--ink); }
+  .gf__bar b::after { content: "0.5"; position: absolute; top: calc(100% + 3px); left: 50%; transform: translateX(-50%); font: 600 .6rem/1 var(--mono); color: var(--mute); }
+  .gf__num { font: 600 .84rem/1 var(--mono); color: var(--mute); }
+  .gf.is-pass .gf__num { color: var(--ink); }
+  .gf__slots { display: flex; gap: 7px; }
+  .gf__slots i { position: relative; flex: none; width: 27px; aspect-ratio: 3 / 4; border-radius: 3px; box-shadow: inset 0 0 0 1px #d6d3cc; }
+  .gf__slots i::after { content: ""; position: absolute; inset: 0; border-radius: 3px; background: #f1efea var(--img) center / 100% 100% no-repeat; box-shadow: inset 0 0 0 1.5px var(--good); opacity: 0; transform: scale(.6); transition: opacity .14s, transform .2s cubic-bezier(.3, 1.5, .6, 1); }
+  .gf__slots i.is-on::after { opacity: 1; transform: none; }
+  .gf__slots i:last-child::after { box-shadow: inset 0 0 0 2px var(--sent); }
+  @media (max-width: 620px) { .gf { width: min(84%, 290px); } }
+  /* the alternative of 2026-12-12 ("proviamo un'alternativa. Usa un label orizzontale per vedere se la pagina è meno
+     bianca"): the label of an iPhone box, the phone held sideways, a 4:3 frame; her yes the same evening ("ok va bene questa seconda gif"): the page as written, ?label=tall shows the cheese label again (exp-frames.js) */
+  .gf.gf--wide { width: min(100%, 540px); }
+  .gf--wide .gf__view { aspect-ratio: 4 / 3; }
+  .gf--wide .gf__c { width: 8.5%; }
+  .gf--wide .gf__c:nth-of-type(1), .gf--wide .gf__c:nth-of-type(2) { top: 3%; } .gf--wide .gf__c:nth-of-type(3), .gf--wide .gf__c:nth-of-type(4) { bottom: 3%; }
+  .gf--wide .gf__c:nth-of-type(1), .gf--wide .gf__c:nth-of-type(3) { left: 2.2%; } .gf--wide .gf__c:nth-of-type(2), .gf--wide .gf__c:nth-of-type(4) { right: 2.2%; }
+  .gf--wide .gf__meter, .gf--wide .gf__run { max-width: 360px; margin-left: auto; margin-right: auto; }
+  .gf--wide .gf__slots i { width: 34px; aspect-ratio: 4 / 3; }
+  @media (max-width: 620px) { .gf.gf--wide { width: 100%; } }
+</style>

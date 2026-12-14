@@ -1,0 +1,492 @@
+---
+layout: post
+nav: trio
+title: "Experience"
+permalink: /about/experience/
+sitemap: false
+math: false
+description: "Paulina Moskwa's work experience, at length: four years of real-time text recognition on mobile at Scandit, by theme, and the internships before it."
+---
+{%- comment -%}
+  2026-12-11, the words of this page said again, plainly. Her note: "vorrei che rivedessi un attimo i testi che hai
+  scritto nell'experience. Cose come 'Scandit builds software that reads the world through a phone's camera' mi
+  sembrano quasi da PM che pubblicizzano l'azienda. Vorrei che parlassi in modo chiaro, come un senior ML engineer.
+  Le immagini tienile mi raccomando. Inoltre non dare definizioni di matematica etc, e' per i recruiters che possono
+  essere tecnici ma non cosi in depth tecnici." So: every paragraph says what was done, how, and what came of it, in
+  the order a reader needs, with no turn of phrase for its own sake. The three boxes of definitions are gone
+  (HierText, Grad-CAM with its formula, inpainting): what a recruiter needs of each is one clause in the text. No
+  fact was added or removed, apart from the detail of how the Vision Transformer's inputs were enlarged. Figures,
+  marks and margin notes are as they were. No formula is left, so the page asks for no maths (math: false).
+  The page as it was: about-preview/work-page/about-five-work-experience.v16.html.
+  The same day, twice more. (1) "non mettere cose come 'I own both', sono cringe", the lines to be full and no
+  paragraph to end on a short one, no 30 frames a second ("di' solo che sono usabili in real time su mobile"), and
+  "non e' vero che tutto di Scandit runna on mobile": done, every paragraph set with tf/tune.mjs so that each
+  line is at least 95% full and the last at least 88% (before: .v17.html). (2) "snellisci un po' per renderlo ancora
+  piu' professionale, tieni le sezioni ma snellisci", and of the paragraph on how text recognition works "di' solo
+  che lavoro sul text recognition, con particolare focus su OCR, non svelare tutti i segreti": each paragraph now
+  says what she did and what came of it, and leaves out how the thing works inside (the two models, the names of
+  the training methods, the cache and the matching of multi-label reading, how the geometric method finds the
+  fields, the FP16 analysis, the details of the LLM classifier and of the thesis's masks). Before: .v18.html.
+  The wordings and their choices: about-preview/work-page/tf/exp_spec.py, exp_spec2.py.
+  (3) "pero' metti anche i dettagli che poi metteremo nel cv mi raccomando": the paragraphs that carry what the CV says
+  are back as they were before the slimming (throughput, the OCR brought to production, the licences, regression
+  testing, automated experiments, the internship, the strategy), and Smart Label Capture, accuracy, the LLM work and
+  the classification say the CV's details again in fewer words (before: .v19.html). Kept out: how text recognition
+  works inside. (4) "migliora anche la grafica dell'award": a card, not a pill (award--card), the seal over its
+  edge, and the word Winner only once, on the seal (the title had it too). Before: .v19.html.
+  2026-12-11, late, a long list of her notes (before: about-preview/work-page/about-five-work-experience.v32.html):
+  American spelling ("io uso localiZation"); a semicolon after the first "OCR", as she asked; the strategy paragraph
+  and "Automated experiments" gone ("alla fine non e' andato da nessuna parte"); Smart Label Capture: "or serial
+  numbers", the range of labels, "among the first engineers", no second list of stages, not "flagship"; "the pipeline
+  models"; nothing that blames others (the operation count "the team had used") or shows what went wrong (the FP16
+  analysis, the leakage); the licenses: "its own layout", no parenthesis, the method she implemented with its
+  scoring of templates (in two paragraphs, which also reads shorter); the regression jobs she added, not "the
+  evaluation infrastructure"; the shelf product said in fewer words; the frame classifier its own paragraph, with
+  figures from her own presentation (mla-uv-2/Good_Frame_Classifier_Presentation.md) and a new figure 2 that plays it
+  (exp-frames.js); the passports, from her commits (engine, 2026-08/09). Figure 1: at most four fields listed, and
+  the foot keeps one height (exp-real.js hold()); the deli label's figures boxed on their ink
+  (about-preview/work-page/labelfit/fit.py); the iPhone's model and EID boxed. Figure 3: the boxes lay on the card,
+  not on the picture inside it, so those low on a visa fell off their text (exp.js), and the upright visa number and
+  the 2D barcode are boxed (visas/refit.py). Figure 4: putting the switch on no longer moves the page. The award's
+  double rule goes all the way round. Every paragraph set again with tf/tune2.mjs (z25..z38).
+{%- endcomment -%}
+{%- comment -%}
+  /about/five/work/experience/: the work at length, a page of its own beside the About page (/about/five/work/).
+  WRITTEN AGAIN FROM NOTHING on 2026-12-08, on her notes; the first version is kept, working, at
+  /about/five/work/experience-v1/ (about-five-work-experience-v1.html). What she asked for:
+    the page of a senior ML engineer: a natural flow and a structure, nothing that reads as filler (the table of
+      numbers, the abstract, the timeline, the toys with made-up numbers and the table of tools are gone)
+    what was done and what came of it, without giving the methods away: no more detail on a method than the About
+      page and the CV give (so no anchors and templates for the licences, no cache and tracker for the labels)
+    the main points of the About page are all here: the OCR and how it was grown, HierText, the documents (+30%),
+      the generated documents, the Australian licences, Smart Label Capture (first engineer, 6x, 40%, the failure
+      analyses, the displays), the two engineers mentored, the hackathon
+    the OCR: her push, and with a product manager a large commercial opportunity. NOT SIGNED YET on 2026-12-08, so
+      it is called an opportunity, with no name and no figure (she is not sure either may ever be written). When it
+      is signed, the sentence in "Text recognition" can say so
+    the facts are AT LEAST those of the CV (her second round of notes, the same day): its methods are named as
+      the CV names them and no further, and the table of tools is back, as the CV has it
+    the buttons under the title are the About page's own (es-chips), the first leading back to it
+    five figures:
+      1  what Smart Label Capture reads: six labels lying on the page by themselves, as they are after use
+         (her notes of 2026-12-08, round after round: no "before", not six labels in a row, which "può essere
+         scritto e basta", but fresh weight labels, smart devices and "la scala a 7 digits"; of whole things laid
+         on the page: "rigido, stiff, finto", "un tavolo di gioco per bambini", "fallo professionale"; of close
+         square pictures of labels still on their packs: "che brutto, terribile, piuttosto staccavi solo
+         l'etichetta e la facevi realistica (graffiata, un po' strappata)"). Two labels of fresh food sold by
+         weight in two real formats (a deli counter's, upright and torn off its roll, drawn after the labels of
+         a Canadian grocer in her ~/Desktop/textloc_overlays; a warehouse club's, drawn after a real label of
+         Costco's on Wikimedia Commons, its roll printed beforehand in red and black: the first try, drawn from
+         memory, did not convince her), the label from the box of an iPhone (EAN, IMEI 1, IMEI 2, serial
+         and part number; an invented phone before: "per il telefono metti tipo iphone, cosi la gente sa
+         subito di cosa si tratta", so it is laid out as Apple's own, with invented numbers), an electronic
+         shelf label, whose price is in seven-segment digits, and two shelf tickets. A scale's display lay
+         among them until 2026-12-09 (first the front of a counter scale: "la tara non mi piace, falla
+         meglio"; then the customer display of a shop scale: "non mi convince la scala"): of five options
+         put to her on /about/five/work/experience/options/ she chose the one without it. They lie close
+         together ("non mi piace tutto questo padding tra labels"): on a wide page in one row of four columns
+         of one height. Each is peeled or pulled off: a corner torn, creased, scratched, rubbed. The four kinds are
+         named as the product's own pages name them. Photographed, not drawn in the page: rendered and put
+         through a simulated camera by about-preview/work-page/real/ (wear.py, showcase.py, see its README.md):
+         media/about/five/real/loose7/ (loose/: the seven of the version before). The outlines the page draws (assets/js/about5/exp-real.js) are the
+         labels' own geometry seen through the same camera (labels.json); the box of a barcode is its bars,
+         without the digits under them (her note). Where each label lies, and how it is turned, is a lay-out
+         for the page's width (labels.json: wide, mid, narrow). Nothing is read until the switch over the
+         figure is on ("Scan(d) it", the same switch as figure 2's: her note of 2026-12-09, "un pulsante come
+         nei passaporti per scan(d) it, che lo posso disattivare, stessa cosa per i labels"; the labels were
+         read as soon as they came into sight, before); then pointing at a label lists what is read from it.
+         It stands after "Accuracy", whose last sentence it shows. Kept, unused: the six labels of the second
+         version (media/about/five/real/labels/), the drafts of the whole things (.../real/showcase/) and the
+         close pictures (.../real/tiles/)
+      2  the generated documents (the five visas of the first version, media/about/five/visas/): a row to go
+         through, the one in the middle large and its neighbours at its sides (drag, click, arrows, dots, keys);
+         a switch lays the generator's boxes over the document (gt.json), each named when pointed at. h0..h4.webp
+         are f0..f4.webp at 840 px wide, exposed again by about-preview/work-page/visas/grade.py (her
+         note: "aggiusta un po' le luci/contrasto": their paper sat at 200 of 255 and each a little differently;
+         s0..s4.webp are the same pictures as they were; g0..g4.webp the first grade, with deeper blacks and a
+         curve: "nei visti ora c'e' un po' troppo contrasto"), and the two at the sides of the one in the middle are
+         no longer let fade (exp.js); the two beyond them, which were seen through at the figure's edges, now
+         lie behind their neighbours, solid and out of sight until the row moves ("non mi piace che ci siano
+         alcuni passaporti semi trasparenti: si vedono oppure no, non in trasparenza"), and the figure's
+         sides no longer fade what reaches them. The boxes were fitted
+         again to the ink on 2026-12-08 by about-preview/work-page/visas/tighten.py (65 boxes of text, and the
+         photo of two visas by hand); what they were before is kept beside them as gt.v1.json
+      3  five phones, each with a driving licence laid out its own way (four invented states, five layouts, as
+         the text says), lying close together on a table and photographed together as someone sitting at it
+         sees them, each a little higher or lower than its neighbour and a little turned. She chose it on
+         2026-12-09, of four arrangements drafted for her on /about/five/work/experience/options/ after the
+         one before was refused too ("per i telefoni la disposizione ancora non ci siamo"): "mi piace 3, ma
+         non tutti in linea". One photograph for a wide page and one for a narrow one, where they lie as three
+         and two (about-preview/work-page/real/phones.py --group desk-wide, desk-narrow). What is on the
+         screens was drawn again the same day ("dovresti cercare qualcosa di piu' simile a [mobile driver
+         license australia] (diversi layout)", "tipo questi tipi" with a picture of three real ones, "non
+         cambiare i telefoni, solo le immagini dentro, e annotale con piu' precisione", "metti delle
+         informazioni diverse pero', prendi solo i layouts, metti cose interessanti"): each screen takes the
+         layout of a real Australian app and nothing else of it (plates/phones2.src.html there says which);
+         states, marks and app names stay invented, and what the licence says is about her (class ML, issued
+         the day she started, no expiry, conditions "real time, on mobile", endorsed for the three products).
+         Each box is closed on the ink of what it holds (real/tight.py). Nothing is read until the switch
+         over the figure is on, the same switch as figure 2's, and it can be put off again (her notes: "non
+         mi piace che lo scan sia a prescindere, dovrebbe potersi cliccare tipo Scan(d) it", then, of a
+         button that only started it, "vorrei un pulsante come nei passaporti, che lo posso disattivare").
+         What is read is shown at once, every field of every phone boxed: a line went down each screen and
+         boxed the fields as it passed, at first ("non mi piace il processo di scan, non e' cosi che vengono
+         lette le cose, non gradualmente"), and the labels of figure 1 are read the same way. The shadows on
+         the table were made lighter and closer to the phones (finish.py group --shadow: "credo che non mi
+         piacciano le ombre dei telefoni", those on the table), and then half as long ("quando sono sdraiati
+         ai telefoni metterei un'ombra piu' corta": the third number of --shadow, no new render).
+         A phone clicked comes to the front by itself and stands up straight, seen from in front ("vorrei che
+         si raddrizzassero quando li clicco": a projective map of its cut-out), and the others stay as they
+         are behind it (first the whole photograph was brought near on it, and what was read was read again:
+         "c'e' un po' di flickering"; then only the photograph moved: "no, magari voglio solo lo zoom del
+         telefono cliccandolo, tipo metterlo in prima fila e il resto dietro"). The figure is drawn from the
+         photograph's parts: each phone cut out of it, the photograph's own pixels inside its outline
+         (finish.py cuts: desk5-wide-<id>.webp, desk5-narrow-<id>.webp, desk5-cuts.json), and the shadow each
+         casts on the table (finish.py shadows: ...-<id>-s.webp, desk5-shadows.json). So the phone that comes
+         forward leaves the table, and its shadow with it (it stayed there at first, under a phone that stood
+         in front: "devi sistemare le ombre quando clicco i telefoni"), and a click changes nothing but where
+         one phone is and how dark two shadows are: nothing is shown, hidden or painted again ("sono comunque
+         molto flickering"). The figure is as wide as the others of the page, 1040 px, no longer 1240 ("prova
+         a fare tutta la cosa dei telefoni un po' piu' piccoli"). A different phone
+         each, with the wear of use (finger marks, dust, a rubber case, a glass protector, an old one with a
+         home button, one with a chipped corner: its glass was cracked right across before, which she found
+         too broken), and a window mirrored faintly in their glass. Their fields are boxed, all at once,
+         when the switch is on; a field pointed at, on a phone or in the list, is shown on all five.
+         media/about/five/real/phones/desk5-wide.webp, desk5-narrow.webp (shown until the parts are there), desk5.json
+         (desk4-*: the same with the shadows at their full length; desk2-*.webp, desk2.json: with their
+         shadows as they came; desk-*.webp,
+         desk.json: with the screens as they were before).
+         Before (kept, unused): five phones on small desk stands, one in front and four behind, any of them
+         chosen by a click or by its name (bench-<id>.webp, bench.json: she had chosen "uno grande, quattro
+         dietro" of four sketches, and "fai che pero' si possono scegliere"; that page, its script and its
+         styles are about-preview/work-page/about-five-work-experience.v10.html, exp-real.v10.js and
+         five-exp-real-style.v10.html); the five lying as a fan (group-wide.webp, group-narrow.webp, their
+         twins -l, group.json: "non mi piace neanche la disposizione dei telefoni di ora"; exp-real.v9.js,
+         five-exp-real-style.v9.html); before that the five in a level row; and first each phone photographed
+         alone from straight above, in a row on the page, rocking towards the pointer (<id>.webp,
+         <id>-NN.webp, phones.json, row.webp, row3.webp): "sembrano finti", and neither how they lay nor how
+         they moved convinced her
+      4  the four seabeds and where a network looks: the photos of the first version (b1..b4-in.webp), the maps
+         drawn again: h1..h4-heat.webp, pictures with transparency laid over the photos by the page, made by
+         about-preview/work-page/cefriel/heat.py from the maps of clip_cam.py (the same maps: nothing where the
+         map is low, a warm scale above, a line round two levels, in place of jet over the whole frame)
+      5  the rig found and filled, three methods: as it was (work.js)
+    (exp-figs.js, _includes/about/five-exp-live-style.html and their sources in about-preview/work-page/ drew
+    figures 1 and 3 in the page itself, before they were photographed: kept, no longer used)
+  The look is _includes/about/five-work-style.html (shared with the About page) and five-exp-style.html (this
+  page's own); what moves is assets/js/about5/work.js (the pen, the notes, figure 5), exp.js (figures 2 and 4) and exp-real.js
+  (figures 1 and 3; its look is five-exp-real-style.html).
+  The facts are those of the CV and of the About page.
+{%- endcomment -%}
+{%- assign m = site.baseurl | append: '/media/about' -%}
+{%- assign cv = '/media/Paulina_Moskwa_CV.pdf' | relative_url -%}
+{%- assign about = '/about/' | relative_url -%}
+
+{% include about/five-work-style.html %}
+{% include about/five-exp-style.html %}
+{% include about/five-exp-real-style.html %}
+{%- comment -%} no word is split at the end of a line (2026-12-11: "non mi piace che le parole vengano divise per andare a capo, rivedi per esempio smartphone"): the lines are kept full by the wording instead {%- endcomment -%}
+<style>.post p, .post li, .post figcaption, .post td { -webkit-hyphens: manual !important; hyphens: manual !important; }
+  /* (on a phone a column is too narrow to justify without splitting words: the gaps would be wide whatever the wording, so the text is set ragged there) */
+  @media (max-width: 620px) { .post > p, .post p.has-mn, .post .es-cap { text-align: left !important; } }</style>
+
+<script>document.documentElement.classList.add('es-js');</script>
+<div class="post-info"><span>Written by</span> Paulina Moskwa<br><span>the long version of&nbsp;</span><a href="{{ about }}">the About page</a></div>
+<h1 class="post-title">Experience</h1>
+
+{%- comment -%} the subtitle "Real-time text recognition on mobile, from the first prototype to production" is gone (2026-12-12: "siccome tanto ci sono già le righe sotto a descrivere") {%- endcomment %}
+
+<ul class="es-chips">
+  <li><a class="chip chip--exp" href="{{ about }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.5M11 6l-6 6 6 6"/></svg><span>About</span></a></li>
+  <li><a class="chip chip--cv" href="{{ cv }}" download title="Download the CV (pdf)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 2.8h6.6l5 5v11a2.4 2.4 0 0 1-2.4 2.4H7.2a2.4 2.4 0 0 1-2.4-2.4V5.200a2.4 2.4 0 0 1 2.4-2.4z"/><path d="M13.6 3v5h5"/><path d="M8.6 13h6.8M8.6 16.6h4.6"/></svg><span>CV</span><svg class="chip__dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="es-dl__a" d="M12 4v10.500M7.500 10.500l4.500 4.500 4.500-4.500"/><path d="M5 19.500h14"/></svg></a></li>
+  <li><a class="chip chip--in" href="https://www.linkedin.com/in/paulina-moskwa/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg><span>LinkedIn</span></a></li>
+  <li><a class="chip chip--gh" href="https://github.com/paulinamoskwa" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a></li>
+  <li><a class="chip chip--mail" href="mailto:pau.moskwa@gmail.com" title="pau.moskwa@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.6"/><path d="M3.6 7.6l8.4 6 8.4-6"/></svg><span>Email</span></a></li>
+</ul>
+
+<p id="p-lede" class="ex-lede"><span style="letter-spacing:-.006em">I am a machine learning engineer at Scandit. For the past four years I have worked on real‑time text recognition for mobile, from the first prototype to production: the models, the two products built on them, and the tooling that evaluates them.</span></p>
+
+{%- comment -%} The index (2026-12-12, "vorrei un altro tipo di index, meno spaziato tra le righe, e non so il laterale se mi
+  piace"; of four kinds tried, "tieni il c"): numbered as the sections are, in the hand of the page; the date after the
+  title, in the LaTeX type ("i numeri scrivili in $numero$"); the four parts of Scandit indented, in the type of the
+  text. The list it replaced, ruled, with a line on the right of each entry, is in
+  about-preview/work-page/about-five-work-experience.v46.html with the other three kinds. {%- endcomment %}
+<ol class="ex-idx ex-idx--c">
+  <li><b>1</b><span><a href="#scandit">Machine Learning Engineer, Scandit</a><time><span class="tex">2023</span> – today</time></span></li>
+  <li class="is-sub"><b></b><span><a href="#ocr">Text recognition</a></span></li>
+  <li class="is-sub"><b></b><span><a href="#labels">Smart Label Capture</a></span></li>
+  <li class="is-sub"><b></b><span><a href="#documents">ID Capture</a></span></li>
+  <li class="is-sub"><b></b><span><a href="#evidence">Evaluation and tooling</a></span></li>
+  <li><b>2</b><span><a href="#intern">Machine Learning Engineer Intern, Scandit</a><time><span class="tex">2022</span> – <span class="tex">2023</span></time></span></li>
+  <li><b>3</b><span><a href="#cefriel">Data Scientist Intern, Cefriel</a><time><span class="tex">2022</span></time></span></li>
+  <li><b>4</b><span><a href="#education">Education</a><time>Politecnico di Milano</time></span></li>
+  <li><b>5</b><span><a href="#skills">Skills</a></span></li>
+</ol>
+
+<h1 id="scandit">Machine Learning Engineer, Scandit</h1>
+<p class="role">April 2023 – today, in Tampere, Finland <span class="role__tools"><i>Python</i><i>PyTorch</i><i>C++</i><i>AWS</i></span></p>
+
+<p id="p-sc1"><span style="letter-spacing:.012em"><a href="https://www.scandit.com" target="_blank" rel="noopener">Scandit</a> makes software that reads barcodes, text and identity documents with the camera of a phone. I am one of the core contributors to two of its products, <a href="https://www.scandit.com/products/smart-label-capture/" target="_blank" rel="noopener">Smart Label Capture</a> and <a href="https://www.scandit.com/products/id-scanning/" target="_blank" rel="noopener">ID Capture</a>. I am responsible for the text recognition models behind both, which run in real time on mobile. Within the team, I also <span class="mk" data-mark="under">mentor two junior engineers</span>.</span></p>
+
+<h2 id="ocr">Text recognition</h2>
+
+<p id="p-ocr1">I work on text recognition, with a focus on OCR; a single generalist model reads any printed text. I am responsible for this model end to end: dataset curation, synthetic data generation, training, compression through distillation and pruning, mobile export, C++ integration and release evaluation. I have raised its accuracy with every release. The gains come from failure analysis, targeted synthetic data and better training methods, such as reinforcement learning with GRPO and averaging the weights of runs trained with different focuses.</p>
+
+<p id="p-ocr3" class="has-mn"><span style="letter-spacing:.012em">As of the end of 2026, this OCR <span class="mk" data-mark="hl">surpasses ML Kit, Apple Vision and Tesseract</span> on HierText, a public benchmark published by Google with dense, small and curved text. Together with a product manager, I took it from an internal result to conversations with customers, and it is now the basis of <span class="mk" data-mark="under">one of the larger commercial opportunities</span> the company is pursuing.</span></p>{%- comment -%} the note in the margin "on data that none of the four was built around." is gone (2026-12-12, her "togli") {%- endcomment -%}
+
+<h2 id="labels">Smart Label Capture</h2>
+
+<p id="p-slc1"><span style="letter-spacing:.006em">Smart Label Capture reads a whole label in one scan: its barcodes and the text printed next to them, such as prices, weights, expiry dates or serial numbers. The labels range from fresh food sold by weight to the boxes of smart devices and electronic shelf labels. It started as a prototype in 2022, and I was among the first engineers on it. I have worked on every part of it since, from the training data to the C++ integration and the release evaluation.</span></p>
+
+<p id="p-thr"><span style="letter-spacing:.012em"><b>Throughput.</b> The first release read one label at a time. I designed and implemented in C++ the reading of many labels at once: a cache that carries results from one frame to the next, feedback from the tracker, and geometric matching of every piece of text to its label. The product now reads all the labels in view at once, <span class="mk" data-mark="hl">6&times; more labels per frame</span>, still in real time.</span></p>
+
+<p id="p-cost"><b>Cost.</b> I reduced the compute of the pipeline models by up to <span class="mk" data-mark="hl">40%</span> at equal accuracy, through iterative structured pruning. I also benchmarked their latency on real devices, and shipping decisions are now based on measured latency rather than on operation counts.</p>
+
+<p id="p-acc"><span style="letter-spacing:.012em"><b>Accuracy.</b> I raised it release after release by turning more than <span class="mk" data-mark="under">a hundred failure analyses</span> into targeted retraining, including generated synthetic OCR data and a localization model with 4&times; the output resolution. I also opened a new input category, by training and shipping models that read the seven‑segment digits of digital scales and price displays.</span></p>
+
+<figure class="es-wide es-wide--1240 es-fig" id="fig-labels" data-base="{{ m }}/five/real/loose7l/" data-v="12">
+  <div class="sh">
+    <div class="pf__top"><button class="pf__labels sh__sw" type="button" aria-pressed="true"><i></i>Scan(d) it</button></div>
+    <div class="sh__view"><i class="sh__still" role="img" aria-label="Six labels lying close together on the page by themselves, as they are after use, each a little worn: two labels of fresh food sold by weight, peeled off, scratched, a corner torn; the label of the box of an iPhone, with six barcodes; an electronic shelf label with its price in seven-segment digits; two shelf tickets of card. On each, what is read is outlined." style="background-image: url('{{ m }}/five/real/loose7/flat.webp?v=10')"></i></div>
+    <div class="sh__foot">
+      <p class="sh__name" aria-live="polite"></p>
+      <ul class="sh__out" aria-label="What is read from it"></ul>
+      <p class="sh__hint" aria-hidden="true"><span class="is-mouse">point at a label to see what is read from it</span><span class="is-touch">tap a label to see what is read from it</span></p>
+    </div>
+  </div>
+  <figcaption class="es-cap"><b>Figure 1.</b> What it reads today: labels of fresh food sold by weight, the label on a smartphone box, shelf price labels and seven-segment displays. None of these is a photograph: the labels and their wear are generated by code, rendered in Blender and passed through a simulated phone camera.</figcaption>
+</figure>
+
+<p id="p-gf"><span style="letter-spacing:.012em"><b>Frame selection.</b> When a label cannot be read on the phone, one camera frame is sent to a vision‑language model in the cloud, and every call is paid. I rebuilt the on‑device classifier that picks which frame to send. I designed the decision logic by which it weighs each frame before choosing one, and I fine‑tuned its thresholds on our datasets. Precision, the share of sent frames that the cloud model reads correctly, rose from <span class="mk" data-mark="hl">89% to 100%</span>. Recall, the share of scans with a readable frame in which one is sent, rose from 84% to 95%.</span></p>
+
+<figure class="es-wide es-fig" id="fig-frames" data-base="{{ m }}/five/real/gfc/wide2/" data-v="3">
+  <div class="gf gf--wide is-sent is-pass is-lit is-said">
+    <div class="gf__stage">
+      <svg class="gf__cloud" viewBox="-4 -4 104 68" width="104" height="68" aria-hidden="true"><path d="M26 50A12 12 0 0 1 22 27A18 18 0 0 1 56 18A13 13 0 0 1 76 28A11.5 11.5 0 0 1 74 50Z"/></svg>
+      <div class="gf__view"><img class="gf__film" src="{{ m }}/five/real/gfc/wide2/f31.webp?v=2" width="1440" height="1080" alt="What the phone camera sees as someone points it at the label on the box of an iPhone. Each frame gets a score: while the phone comes in, it is under 0.5, not a good frame; once the phone is still and sharp, the frames are good, and then a good frame is sent to the cloud"><canvas class="gf__cv" aria-hidden="true"></canvas><i class="gf__c"></i><i class="gf__c"></i><i class="gf__c"></i><i class="gf__c"></i></div>
+      <span class="gf__card" aria-hidden="true"></span>
+    </div>
+    <p class="gf__word" aria-hidden="true"><span class="w-bad">not a good frame</span><span class="w-good">good frame</span><span class="w-sent">sent to the cloud</span></p>
+    <div class="gf__meter" aria-hidden="true"><span class="gf__k">score</span><span class="gf__bar"><i></i><b></b></span><span class="gf__num">0.87</span></div>
+    <div class="gf__run" aria-hidden="true"><span class="gf__k">in a row</span><span class="gf__slots"><i style="--img: url('{{ m }}/five/real/gfc/wide2/f22.webp?v=2')" class="is-on"></i><i style="--img: url('{{ m }}/five/real/gfc/wide2/f23.webp?v=2')" class="is-on"></i><i style="--img: url('{{ m }}/five/real/gfc/wide2/f24.webp?v=2')" class="is-on"></i><i style="--img: url('{{ m }}/five/real/gfc/wide2/f25.webp?v=2')" class="is-on"></i><i style="--img: url('{{ m }}/five/real/gfc/wide2/f26.webp?v=2')" class="is-on"></i></span></div>
+  </div>
+  <figcaption class="es-cap"><b>Figure 2.</b> What the phone camera sees as someone points it at the label on the box of an iPhone. Each frame is scored on the phone, and then a good frame is sent to the cloud. The scores here are for illustration. Rendered in Blender, like figure 1.</figcaption>
+</figure>
+
+<div class="award award--card" id="award">
+  <div class="award__in">
+    {% include about/five-seal.html id="x" below="AI NARRATOR FOR LABEL SCANNING" %}
+    <p class="award__txt"><small>Company hackathon 2026</small><b>AI narrator for label scanning</b><span>An iOS feature for the label-scanning product. It analyzes the camera frames and the scan results live, and speaks a generated commentary in real time.</span></p>
+  </div>
+</div>
+
+<h2 id="documents">ID Capture</h2>
+
+<p id="p-id2"><span style="letter-spacing:.006em">ID Capture reads identity documents such as passports, visas and driving licenses. I built the training loop that increased the number of supported documents by <span class="mk" data-mark="hl">about 30%</span>, from a base of several hundred. I brought a new attention‑based OCR model to production, end to end: from training in Python to the export to our in‑house runtime for mobile.</span></p>
+
+
+<p id="p-synth"><span style="letter-spacing:-.012em">Real identity documents are scarce and private, so I took up forgery (the legal kind). I lay out each document in code and render it in Blender, with an exact label for every field. The results are <span class="mk" data-mark="under">nearly indistinguishable</span> from real ones, and no real person appears in them. They are now part of the training data, where they improved how well documents are read: each document can be rendered with every variation we know to be hard, at any image quality we need.</span></p>
+
+<figure class="es-wide es-wide--900 es-fig" id="fig-pass" data-base="{{ m }}/five/visas/" data-gt="{{ m }}/five/visas/gt.json?v=3">
+  <div class="pf" tabindex="0" role="group" aria-label="Five generated documents: the arrow keys go from one to the next">
+    <div class="pf__top"><button class="pf__labels" type="button" aria-pressed="false"><i></i>What the generator knows</button></div>
+    <div class="pf__wrap">
+      <button class="pf__go" type="button" data-dir="-1" aria-label="The one before">&lsaquo;</button>
+      <div class="pf__stage"><div class="pf__card"><i style="background-image: url('{{ m }}/five/visas/h0.webp')" role="img" aria-label="An open passport seen from above, a visa sticker on its lower page, made out to Paulina Moskwa, machine learning engineer"></i></div></div>
+      <button class="pf__go" type="button" data-dir="1" aria-label="The next one">&rsaquo;</button>
+    </div>
+    <div class="pf__foot">
+      <div class="pf__dots"></div>
+      <p class="pf__say" aria-live="polite">drawn by code, rendered in Blender. never issued.</p>
+    </div>
+  </div>
+  <figcaption class="es-cap"><b>Figure 3.</b> Five generated documents. None of them is a photograph: the visa is drawn by code, and the passport around it is rendered in Blender. Only the words were changed, to say what I do.</figcaption>
+</figure>
+
+<p id="p-mdl"><span style="letter-spacing:-.006em">I also led the redesign of how Australian mobile driving licenses are read: the licenses shown in an app on a phone, not printed on a card. Each state and territory has its own layout, and every phone displays them at a different size. The previous approach needed one set of rules per state. I replaced it with <span class="mk" data-mark="under">a single geometric method</span> that I implemented, including a scoring mechanism that identifies the template of each license, and with it the state or territory.</span></p>
+
+<p id="p-mdl2"><span style="letter-spacing:.012em">It works on any phone and with any layout. I shipped it through the whole stack, from the matching in C++ to the public API of the SDK, the field parsers and the tests that run end to end. The same method has since been reused for other kinds of documents.</span></p>
+
+<figure class="es-wide es-fig" id="fig-phones" data-base="{{ m }}/five/real/phones/" data-v="16" data-set="desk5">
+  <div class="lx">
+    <div class="pf__top"><button class="pf__labels lx__sw" type="button" aria-pressed="true"><i></i>Scan(d) it</button></div>
+    <div class="lx__row"><i class="lx__shot" role="img" aria-label="Five phones lying close together on a table, photographed together, each a little higher or lower than the next. Each shows the same driving license in a different app, laid out as that app does it." style="background-image: url('{{ m }}/five/real/phones/desk5-wide.webp?v=16')"></i></div>
+    <div class="lx__foot">
+      <ul class="lx__out" aria-label="What is read from every one of them">
+        <li data-k="title" tabindex="0"><small>Document</small><b>Driver licence</b></li>
+        <li data-k="name" tabindex="0"><small>Name</small><b>Paulina Moskwa</b></li>
+        <li data-k="no" tabindex="0"><small>Licence no.</small><b>0330 3006</b></li>
+        <li data-k="cls" tabindex="0"><small>Class</small><b>ML</b></li>
+        <li data-k="iss" tabindex="0"><small>Issued</small><b>01 Oct 2022</b></li>
+        <li data-k="exp" tabindex="0"><small>Expiry</small><b>No expiry</b></li>
+        <li data-k="addr" tabindex="0"><small>Address</small><b>Tampere, Finland</b></li>
+      </ul>
+      <p class="lx__hint" aria-hidden="true"><span class="is-before"><span class="is-mouse">click a phone to bring it to the front</span><span class="is-touch">tap a phone to bring it to the front</span></span><span class="is-after"><span class="is-mouse">point at a field to find it on all five</span><span class="is-touch">tap a field in the list to find it on all five</span></span></p>
+    </div>
+  </div>
+  <figcaption class="es-cap"><b>Figure 4.</b> Five license layouts, read with the same method. The jurisdictions are invented, and the phones are rendered in Blender and passed through a simulated camera, like the documents above. The variety of layouts is real.</figcaption>
+</figure>
+
+<h2 id="evidence">Evaluation and tooling</h2>
+
+<p id="p-reg"><span style="letter-spacing:-.012em"><b>Regression tests.</b> I added regression jobs that run, in parallel, on recorded sequences of camera frames, with shared cached datasets and versioned baselines. Every change to a model or to the runtime code is now compared against the previous version. I also wrote two benchmarks, one for text localization and one for OCR, which cover every part of the SDK that reads text.</span></p>
+
+<p id="p-llm"><span><b>LLMs in production.</b> For a shelf‑monitoring product, I replaced the manual review of alerts with a fine‑tuned GPT‑4o classifier that reaches <span class="mk" data-mark="hl">91% precision and 88% recall</span>. It uses few‑shot prompts with an explicit <i>unsure</i> answer, and before the rollout I measured the variance of its answers and the cost of each call. For the same product, I also trained the Vision Transformer that classifies its shelf images, with CLIP pre‑training and higher‑resolution inputs.</span></p>
+
+{%- comment -%} the line "I have also mentored two junior engineers." that stood here alone ("sembra a caso") is now in p-sc1, with the role (2026-12-12) {%- endcomment %}
+<h1 id="intern">Machine Learning Engineer Intern, Scandit</h1>
+<p class="role">October 2022 – March 2023, in Milan, Italy <span class="role__tools"><i>Python</i><i>PyTorch</i><i>C++</i></span></p>
+
+<p id="p-int"><span>My current role started as this internship. I prototyped a document understanding pipeline with two models, one for text localization and one for OCR, which became the starting point for <a href="#ocr">the work above</a>. I also set up regression tracking in CI for every retraining, built a tool for automatic annotation that reduced the effort of labeling a dataset, and gave a tech talk to the whole company on generating realistic synthetic training data with the Unity game engine.</span></p>
+
+<h1 id="cefriel">Data Scientist Intern, Cefriel</h1>
+<p class="role">March – September 2022, in Milan, Italy <span class="role__tools"><i>Python</i><i>TensorFlow</i><i>Keras</i></span></p>
+
+{%- comment -%} 2026-12-12, her notes: "fallo più simile nello stile a quello che è scandit", "sistema anche come viene scritto": what the place is, then the work under run-in heads, as the Scandit part has them. The note "three voters: an odd number, so there is always a majority" is gone (with four classes, three voters can split three ways). {%- endcomment %}
+<p id="p-thesis"><span style="letter-spacing:-.012em">I wrote my M.Sc. thesis at <a href="https://www.cefriel.com" target="_blank" rel="noopener">Cefriel</a>, on a project for a startup that makes a smart buoy for boats at anchor. A camera on the anchor's cable follows the anchor down and streams the seabed to the phone, so that the anchor lands where it will hold, and not on seagrass or between rocks. Every buoy also sends back its videos with their GPS position, and from them the startup plans a map of the seabed, shared by all owners, that shows in advance where it is good to anchor. For each frame this takes two steps, and they were my thesis: a classifier that tells which seabed it shows, and a cleaning step that removes the anchor and the rig of the buoy from the picture.</span></p>
+
+
+<p id="p-class" class="has-mn"><span style="letter-spacing:-.006em"><b>Classification.</b> To train the classifier, no suitable seabed dataset existed, so I built one myself: more than <span class="mk" data-mark="under">16,000 images</span> from the web, cleaned, augmented and labeled as wreck, rock, sand or vegetation. On it I trained eighteen CNN models with transfer learning, and combined the best three in a voting ensemble that reached <span class="mk" data-mark="hl">96% accuracy</span>, better than any of the three alone.</span><span class="mn" style="--y: 1.2rem">eighteen tried, three kept.<svg viewBox="0 0 50 34" aria-hidden="true"></svg></span></p>
+
+<p id="p-cam"><span><b>Explainability.</b> I chose the three with Grad‑CAM, which shows the regions of an image that a network relies on. I kept the models that looked at the seabed itself and at what lies on it.</span></p>
+
+{%- comment -%} Figure 5 (2026-12-12, her notes: "sistema le heatmap, ma attivale solo al click (che deve essere disattivato di default)", "devono tornare a come erano prima di stile, ma seleziona tu il dove hanno l'attenzione (fallo funzionare)"): the maps are off until the switch is pressed, in the style of the thesis (jet over the photo), and placed by hand on what makes each class (about-preview/work-page/cefriel/hand_cam.py). The maps of CLIP that were here (h{n}-heat.webp, warm scale) stay in the media folder. {%- endcomment %}
+<figure class="es-wide es-wide--900 es-fig" id="fig-seabed">
+  <div class="sb">
+    <div class="pf__top"><span class="sb__legend" aria-hidden="true">less<i></i>more</span><button class="pf__labels sb__sw" type="button" aria-pressed="false"><i></i>Where the network looks</button></div>
+    <ol class="sb__row">
+      <li><div class="sb__pic"><img src="{{ m }}/five/cefriel/b1-in.webp?v=1" width="1280" height="720" alt="A deck of a sunken ship, its fittings scattered over the floor, in green water" loading="lazy"><img class="sb__heat" src="{{ m }}/five/cefriel/j1-cam.webp?v=1" width="1280" height="720" alt="" loading="lazy"></div><p><b>Wreck</b><span>the cage and the fittings</span></p></li>
+      <li><div class="sb__pic"><img src="{{ m }}/five/cefriel/b2-in.webp?v=1" width="1280" height="720" alt="Grey blocks of rock on a shallow floor" loading="lazy"><img class="sb__heat" src="{{ m }}/five/cefriel/j2-cam.webp?v=1" width="1280" height="720" alt="" loading="lazy"></div><p><b>Rock</b><span>the faces of the blocks</span></p></li>
+      <li><div class="sb__pic"><img src="{{ m }}/five/cefriel/b3-in.webp?v=1" width="1280" height="720" alt="Ripples of sand on a shallow floor" loading="lazy"><img class="sb__heat" src="{{ m }}/five/cefriel/j3-cam.webp?v=1" width="1280" height="720" alt="" loading="lazy"></div><p><b>Sand</b><span>the ripples</span></p></li>
+      <li><div class="sb__pic"><img src="{{ m }}/five/cefriel/b4-in.webp?v=1" width="1280" height="720" alt="A meadow of Posidonia, its long leaves seen from close" loading="lazy"><img class="sb__heat" src="{{ m }}/five/cefriel/j4-cam.webp?v=1" width="1280" height="720" alt="" loading="lazy"></div><p><b>Vegetation</b><span>the leaves</span></p></li>
+    </ol>
+  </div>
+  <figcaption class="es-cap"><b>Figure 5.</b> The four classes, and where a good model looks to tell them apart: at the seabed itself, as the three models of the thesis did. The frames of the buoy stay with the company, so these are openly licensed photos that resemble them, with the maps drawn in the style of the thesis. Photos: <a href="https://www.flickr.com/photos/23732983@N03/4769483270">gratiartis</a>, CC&nbsp;BY&nbsp;2.0, <a href="https://www.flickr.com/photos/38335258@N04/8127240018">Julay Cat</a>, CC&nbsp;BY-SA&nbsp;2.0, <a href="https://www.flickr.com/photos/47445767@N05/16085774875">James St. John</a>, CC&nbsp;BY&nbsp;2.0, <a href="https://commons.wikimedia.org/w/index.php?curid=2987624">Alberto Romeo</a>, CC&nbsp;BY-SA&nbsp;2.5, colors changed. All cropped to 16:9.</figcaption>
+</figure>
+
+<p id="p-rig"><span style="letter-spacing:-.012em"><b>Cleaning.</b> The anchor and the rig are in every frame of the buoy, and the map should show the seabed alone. A U‑Net that I wrote in Keras and trained on hand‑drawn masks finds them, and LaMa, an inpainting network, fills the hole with realistic seabed, while classical methods blur it.</span></p>
+
+<figure class="es-wide es-wide--900 es-fig" id="fig-sea" data-base="{{ m }}/five/cefriel/" data-v="5">
+  <div class="sea">
+    <div class="fig__top">
+      <div class="seg" role="group" aria-label="Which method fills the hole"><button type="button" data-fill="lama" aria-pressed="true">LaMa</button><button type="button" data-fill="ns" aria-pressed="false">Navier&ndash;Stokes</button><button type="button" data-fill="fm" aria-pressed="false">Fast marching</button></div>
+      <div class="pills" role="group" aria-label="Which frame"><button type="button" aria-pressed="true">Sand, the clamp</button><button type="button" aria-pressed="false">Ripples, the anchor</button><button type="button" aria-pressed="false">Weed, the chain</button></div>
+    </div>
+    <div class="box sea__box">
+      <div class="sea__stage" style="--at: 100%">
+        <img class="sea__still" src="{{ m }}/five/cefriel/m1-in.webp?v=5" width="960" height="540" alt="A frame from the buoy's camera: a sandy floor, the anchor, its cable and the clamp of the buoy" loading="lazy">
+        <canvas class="sea__cv" width="960" height="540" aria-hidden="true"></canvas>
+        <span class="sea__tag sea__tag--l">as filmed</span><span class="sea__tag sea__tag--r" data-sea-tag>LaMa</span>
+        <p class="sea__step" data-sea-step aria-live="polite"></p>
+        <button class="sea__head" type="button" role="slider" aria-label="Where the cleaned frame begins" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></button>
+        <button class="sea__again" type="button" data-sea-again hidden>&#8635; again</button>
+      </div>
+    </div>
+  </div>
+  <figcaption class="es-cap"><b>Figure 6.</b> The rig, found and filled. The mask follows the cable, is widened by ten pixels on every side, and the region is filled from its edge inwards. Then drag the line to compare with the classical methods: they match the color, LaMa restores the sand. The masks are tighter than those of the thesis, redrawn for this page with SAM.</figcaption>
+</figure>
+
+<p id="p-lama"><span style="letter-spacing:-.006em"><b>Delivery.</b> I delivered the whole pipeline to the startup as a Streamlit app. Raw footage goes in, and clean, classified frames come out. A second part of the app places each frame on a map at its GPS position, with its class, so that the startup can explore which seabed lies where.</span></p>
+
+{%- comment -%} Education and Tools drawn again (2026-12-12, "la parte dell'università e tool pure aggiustala graficamente"): rows with a small head on the left, as the labels of the figures, in place of one line and a ruled table. The degrees as on the CV (no years there); the thesis title from the thesis. {%- endcomment %}
+{%- comment -%} 2026-12-12, her note "ora education e tools, sistemalo graficamente": three layouts on the page itself, chosen with ?ex=a|b|c (b when none is asked), and the one before as ?ex=old. Made by about-preview/work-page/edu-tools/put.py from block.html and style.css. {%- endcomment -%}
+<script>(function () { var v = new URLSearchParams(location.search).get('ex'); document.documentElement.setAttribute('data-ex', /^(a|b|c|old)$/.test(v || '') ? v : 'b'); })();</script>
+<h1 id="education">Education</h1>
+
+{%- assign y_msc = "" -%}{%- assign y_bsc = "" -%}          {%- comment -%} the years of the degrees, as "2020 – 2022" (en dash): asked her on 2026-12-12 {%- endcomment -%}
+{%- capture t_msc -%}{% if y_msc != "" %}<time class="ex-y tex">{{ y_msc }}</time>{% endif %}{%- endcapture -%}
+{%- capture t_bsc -%}{% if y_bsc != "" %}<time class="ex-y tex">{{ y_bsc }}</time>{% endif %}{%- endcapture -%}
+{%- capture edu_line -%}<p class="ex-note">My <a href="https://github.com/paulinamoskwa/University-Notes" target="_blank" rel="noopener">handwritten notes</a> from those years are still my most‑starred repository on GitHub.</p>{%- endcapture -%}
+{%- capture edu_note -%}<span class="mn" style="--y: .3rem">the notes of those years, written by hand, are still <a href="https://github.com/paulinamoskwa/University-Notes" target="_blank" rel="noopener">my most‑starred repo</a>.<svg viewBox="0 0 50 34" aria-hidden="true"></svg></span>{%- endcapture -%}
+{%- capture thesis -%}Thesis at <a href="#cefriel">Cefriel</a>: <i>Deep learning applications for underwater frameworks</i>{%- endcapture -%}
+
+<div class="ex-v ex-v--b">
+<dl class="exm">
+  <div class="is-deg"><dd><span class="exm__t">M.Sc. Mathematical Engineering, Statistical Learning{{ t_msc }}</span><span class="exm__s">Politecnico di Milano</span><span class="exm__s">{{ thesis }}</span><span class="exm__s">My <a href="https://github.com/paulinamoskwa/University-Notes" target="_blank" rel="noopener">handwritten notes</a> from these courses are still my most‑starred repository on GitHub</span></dd></div>
+  <div class="is-deg"><dd><span class="exm__t">B.Sc. Mathematical Engineering{{ t_bsc }}</span><span class="exm__s">Politecnico di Milano</span></dd></div>
+</dl>
+</div>
+
+<div class="ex-v ex-v--a">
+<div class="exa-edu">
+  <p><b>M.Sc. in Mathematical Engineering, Statistical Learning{{ t_msc }}</b><span>Politecnico di Milano. {{ thesis }}.</span><span>My <a href="https://github.com/paulinamoskwa/University-Notes" target="_blank" rel="noopener">handwritten notes</a> from these courses are still my most‑starred repository on GitHub.</span></p>
+  <p><b>B.Sc. in Mathematical Engineering{{ t_bsc }}</b><span>Politecnico di Milano</span></p>
+</div>
+</div>
+
+<div class="ex-v ex-v--c">
+<div class="exc exc--edu">
+  <section><h4>M.Sc.</h4><p><b>Mathematical Engineering, Statistical Learning</b><br>Politecnico di Milano<br><small>{{ thesis }}</small><small>My <a href="https://github.com/paulinamoskwa/University-Notes" target="_blank" rel="noopener">handwritten notes</a> from these courses are still my most‑starred repository on GitHub.</small></p></section>
+  <section><h4>B.Sc.</h4><p><b>Mathematical Engineering</b><br>Politecnico di Milano</p></section>
+</div>
+</div>
+
+<div class="ex-v ex-v--old has-mn">
+<ul class="ex-rows">
+  <li><b>M.Sc.</b><span>Mathematical Engineering, Statistical Learning<small>Politecnico di Milano. Thesis at <a href="#cefriel">Cefriel</a>: <i>Deep learning applications for underwater frameworks</i>.</small></span></li>
+  <li><b>B.Sc.</b><span>Mathematical Engineering<small>Politecnico di Milano</small></span></li>
+</ul>
+{{ edu_note }}
+</div>
+
+<h1 id="skills">Skills</h1>
+
+<div class="ex-v ex-v--b">
+<dl class="exm exm--tools">
+  <div><dt>Languages</dt><dd>Python, C/C++, SQL, R, LaTeX</dd></div>
+  <div><dt>Frameworks</dt><dd>PyTorch, TensorFlow, NumPy, OpenCV, Hugging Face</dd></div>
+  <div><dt>Vision tasks</dt><dd>OCR and text localization, classification, segmentation, detection, inpainting</dd></div>
+  <div><dt>Architectures</dt><dd>CNNs, U-Net, YOLO, Vision Transformers with CLIP pre-training</dd></div>
+  <div><dt>LLMs and VLMs</dt><dd>Fine-tuning and few-shot prompting, OpenAI, Claude Code</dd></div>
+  <div><dt>Data and evaluation</dt><dd>Synthetic data, model evaluation, regression testing in CI/CD</dd></div>
+  <div><dt>On mobile</dt><dd>Model export, pruning, FP16/FP32 quantization, latency benchmarking on real devices</dd></div>
+  <div><dt>Systems</dt><dd>AWS, Docker, Ubuntu, Git, GitHub and GitLab, Unity, Blender</dd></div>
+</dl>
+</div>
+
+<div class="ex-v ex-v--a">
+<dl class="exa">
+  <div><dt>Languages</dt><dd><i>Python</i><i>C/C++</i><i>SQL</i><i>R</i><i>LaTeX</i></dd></div>
+  <div><dt>Frameworks</dt><dd><i>PyTorch</i><i>TensorFlow</i><i>NumPy</i><i>OpenCV</i><i>Hugging Face</i></dd></div>
+  <div><dt>Vision tasks</dt><dd><i>OCR</i><i>Text localization</i><i>Classification</i><i>Segmentation</i><i>Detection</i><i>Inpainting</i></dd></div>
+  <div><dt>Architectures</dt><dd><i>CNN</i><i>U-Net</i><i>YOLO</i><i>Vision Transformer</i><i>CLIP pre-training</i></dd></div>
+  <div><dt>LLMs and VLMs</dt><dd><i>Fine-tuning</i><i>Few-shot prompting</i><i>OpenAI</i><i>Claude Code</i></dd></div>
+  <div><dt>Data and evaluation</dt><dd><i>Synthetic data</i><i>Model evaluation</i><i>Regression testing in CI/CD</i></dd></div>
+  <div><dt>On mobile</dt><dd><i>Model export</i><i>Pruning</i><i>FP16/FP32 quantization</i><i>Latency benchmarking on real devices</i></dd></div>
+  <div><dt>Systems</dt><dd><i>AWS</i><i>Docker</i><i>Ubuntu</i><i>Git</i><i>GitHub</i><i>GitLab</i><i>Unity</i><i>Blender</i></dd></div>
+</dl>
+</div>
+
+<div class="ex-v ex-v--c">
+<div class="exc exc--tools">
+  <section><h4>Languages</h4><p>Python, C/C++, SQL, R, LaTeX</p></section>
+  <section><h4>Frameworks</h4><p>PyTorch, TensorFlow, NumPy, OpenCV, Hugging Face</p></section>
+  <section><h4>Vision tasks</h4><p>OCR and text localization, classification, segmentation, detection, inpainting</p></section>
+  <section><h4>Architectures</h4><p>CNNs, U-Net, YOLO, Vision Transformers with CLIP pre-training</p></section>
+  <section><h4>LLMs and VLMs</h4><p>Fine-tuning and few-shot prompting, OpenAI, Claude Code</p></section>
+  <section><h4>Data and evaluation</h4><p>Synthetic data, model evaluation, regression testing in CI/CD</p></section>
+  <section><h4>On mobile</h4><p>Model export, pruning, FP16/FP32 quantization, latency benchmarking on real devices</p></section>
+  <section><h4>Systems</h4><p>AWS, Docker, Ubuntu, Git, GitHub and GitLab, Unity, Blender</p></section>
+</div>
+</div>
+
+<div class="ex-v ex-v--old">
+<ul class="ex-rows">
+  <li><b>Languages</b><span>Python, C/C++, SQL</span></li>
+  <li><b>Frameworks</b><span>PyTorch, TensorFlow, OpenCV, Hugging Face</span></li>
+  <li><b>Models</b><span>text localization and OCR, classification, segmentation, detection, ViT and CLIP</span></li>
+  <li><b>LLMs and VLMs</b><span>fine-tuning and few-shot prompting</span></li>
+  <li><b>Data and evaluation</b><span>synthetic data, model evaluation, regression testing in CI/CD</span></li>
+  <li><b>On mobile</b><span>on-device inference, model export, pruning, FP16/FP32 quantization, latency benchmarking</span></li>
+  <li><b>Systems</b><span>AWS, Docker, Git and GitLab, Unity, Blender</span></li>
+</ul>
+</div>
+
+{%- comment -%} 2026-12-12: why not everything is told, as an industry engineer's site does (Jeffrey Luppes: "some figures ... are kept off the public version"), her "fallo" {%- endcomment %}
+<p class="es-end">Some details of company work are left out on purpose. I am happy to go through them in an interview.<br>The short version, with the side projects, is <a href="{{ about }}">the About page</a>. The same facts on paper: <a href="{{ cv }}" download>the CV</a>.</p>
+
+{%- comment -%} 2026-12-12, her note "fai pulizia, tieni solo l'about e l'experience che abbiamo concordato": the bar of the versions is gone, and every other version is out of the site, kept in about-preview/archivio-pagine/_pages/ {%- endcomment -%}
+<script src="{{ '/assets/js/about5/work.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/about5/exp.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/about5/exp-real.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/about5/exp-frames.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

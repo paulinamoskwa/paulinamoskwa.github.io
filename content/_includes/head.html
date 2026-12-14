@@ -6,7 +6,10 @@
 
   <!-- CSS -->
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
+  {%- comment -%} A page with `fonts: own` in its front matter asks for the type itself, in its own way (/about/ does). {%- endcomment %}
+  {%- unless page.fonts == 'own' %}
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Libre+Baskerville:400,400i,700">
+  {%- endunless %}
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" sizes="32x32" href="{{ "/assets/favicon-32x32.png" | relative_url }}">
