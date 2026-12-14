@@ -2,7 +2,7 @@
 title:          Paulina
 description:    "Personal Blog"
 url:            "https://paulinamoskwa.github.io"
-baseurl:        "/blog"
+baseurl:        ""
 
 # Google Analytics
 google_analytics: UA—XXXXXXXX-X
