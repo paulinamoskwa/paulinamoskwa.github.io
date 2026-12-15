@@ -4,6 +4,16 @@
 
   {% seo %}
 
+  {%- comment -%} 2026-12-15: the type is asked for at once and with display=block, so a page waits for its letters
+    (invisible, at most about 3 s) instead of showing them in another font first and then changing (her "quando sta
+    ancora caricando usa un'altra font"). The blog's Libre Baskerville always did so (no display= is block); the About
+    pages (hand_fonts: true) used to ask for theirs from the middle of the page, with display=swap. {%- endcomment %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  {%- if page.hand_fonts %}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Bodoni+Moda:ital,wght@1,700&family=Lato:wght@400;700;900&display=block">
+  {%- endif %}
+
   <!-- CSS -->
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
   {%- comment -%} A page with `fonts: own` in its front matter asks for the type itself, in its own way (/about/ does). {%- endcomment %}
